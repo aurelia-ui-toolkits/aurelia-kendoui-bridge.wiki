@@ -35,9 +35,7 @@ Using a **specific** KendoUI control - **[AutoComplete](http://demos.telerik.com
 ### Conclusion
 
 **To componentize the KendoUI "input powered" controls we use a custom attribute available on an input tag.**
-```html
-   <input type="text" auto-complete="true" class="form-control" data.bind="autolist" options.bind="autooptions" value.bind="company" placeholder="myPlaceholder" />
-```
+
 
 **To componentize the KendoUI "NOT input powered" controls we use  custom elements.**
 
