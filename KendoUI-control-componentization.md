@@ -1,5 +1,9 @@
 ### Introduction
 
+**Note**: use of the word `component` in this context means Aurelia component - not the [KendoUI custom elements](http://docs.telerik.com/kendo-ui/webcomponents) referred to as Web Components.
+
+***
+
 In order to ensure that KendoUI controls are compatible with Aurelia API we discussed the two different approaches to the process of extending HTML:
 
 1. **[Custom Elements](http://aurelia.io/docs.html#custom-elements)**
