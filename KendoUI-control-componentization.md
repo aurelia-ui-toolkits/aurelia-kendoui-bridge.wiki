@@ -5,7 +5,7 @@ In order to ensure that KendoUI controls are compatible with Aurelia API we disc
 1. **[Custom Elements](http://aurelia.io/docs.html#custom-elements)**
 2. **[Custom Attributes](http://aurelia.io/docs.html#custom-attributes)**
 
-Using a specific KendoUI control - **[AutoComplete](http://demos.telerik.com/kendo-ui/autocomplete/index)** the team has analyzed which approach will result with a more natural behavior of this control in Aurelia application:
+Using a **specific** KendoUI control - **[AutoComplete](http://demos.telerik.com/kendo-ui/autocomplete/index)** the team has analyzed which approach will result with a more natural behavior of this control in Aurelia application:
 
 **Case 1.** - define AutoComplete as a custom element:
 
@@ -34,7 +34,10 @@ Using a specific KendoUI control - **[AutoComplete](http://demos.telerik.com/ken
 
 ### Conclusion
 
-**To componentize the KendoUI AutoComplete control we use a custom attribute available on an input tag.**
+**To componentize the KendoUI "input powered" controls we use a custom attribute available on an input tag.**
 ```html
    <input type="text" auto-complete="true" class="form-control" data.bind="autolist" options.bind="autooptions" value.bind="company" placeholder="myPlaceholder" />
 ```
+
+**To componentize the KendoUI "NOT input powered" controls we use  custom elements.**
+
