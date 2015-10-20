@@ -29,12 +29,12 @@ Using a specific KendoUI control - **[AutoComplete](http://demos.telerik.com/ken
 
 >That would be the ideal situation
 
-
+**Note** this conclusion holds true for all KendoUI controls that are defined as variants of HTML 5 input control.
 ***
 
 ### Conclusion
 
-**To componentize the KendoUI autocomplete control we use a custom attribute available on an input tag.**
+**To componentize the KendoUI AutoComplete control we use a custom attribute available on an input tag.**
 ```html
    <input type="text" auto-complete="true" class="form-control" data.bind="autolist" options.bind="autooptions" value.bind="company" placeholder="myPlaceholder" />
 ```
