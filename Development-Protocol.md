@@ -147,6 +147,7 @@ from the main (upstream) repository:
 Place here all instructions needed to define the Standard Operating Procedures to be used in the process of creation of the Aurelia control from KendoUI control
 
 * rules for using custom attributes in conversion of the input powered KendoUI control
+> note that Jedd's initial grid implementation did not use Aurelia compiler, while Charles' version **[here](https://github.com/charlespockert/aurelia-bs-grid)** does 
 
 * rules for using custom elements in conversion of KendoUI controls that are **NOT** input powered.
 
