@@ -1,6 +1,8 @@
 # Widget Development Guidelines
 This represents a collection of rules that should be followed when implementing a Kendo UI control wrapper in Aurelia.
 
+See the [Widget Implementation Walkthrough](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Widget-Implementation-Walkthrough) for an implementation example
+
 ## Leveraging Aurelia Conventions
 **Important:** we **MUST** be explicit when defining metadata for a custom-attribute or custom-element. Aurelia's conventions can be customised and the plugin library will not know if any customisations have been made.
 
