@@ -144,16 +144,4 @@ from the main (upstream) repository:
 
 ## <a name="rules"></a> Componentization Rules
 
-Place here all instructions needed to define the Standard Operating Procedures to be used in the process of creation of the Aurelia control from KendoUI control
-
-* rules for using custom attributes in conversion of the input powered KendoUI control
-> note that Jedd's initial grid implementation did not use Aurelia compiler, while Charles' version **[here](https://github.com/charlespockert/aurelia-bs-grid)** does 
-
-* rules for using custom elements in conversion of KendoUI controls that are **NOT** input powered.
-
-* rules for Aurelia naming conventions versus - as explained below
-> Naming doesn't matter at all for view-models. However, a view-model should be the only export from a module that doesn't use a convention or provide metadata. Usually, it's the only export at all, but you can have others, provided they provide the metadata or use a conventional name.
-> Export names only matter with respect to view resources: custom elements, attached behaviors, template controllers and value converters. When you import a resource into a view, the compiler needs to know what type of a resource it is. You can provide this information with metadata or you can rely on naming conventions. So, if a class is named FooCustomElement it will know that that export is a CustomElement. Same for AttachedBehavior, TemplateController and ValueConverter.
-> Also, if a view resource provides no metadata and does not follow a naming convention, the compiler will assume it is a custom element.
-
-* Anything or everything from http://patrickwalters.net/my-best-practices-for-aurelia-application-structure/
+See [Widget Development Guidelines](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Widget-Development-Guidelines)
