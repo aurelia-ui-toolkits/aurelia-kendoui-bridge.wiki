@@ -32,7 +32,7 @@ Controls which are based on existing elements such as the `DatePicker` which wra
 
 This allows the developer to naturally bind to the `value` property on the input.
 
-**Note:** it's necessary to raise a dummy `input.change` event in the case of the above in order to update the binding system when the value changes.
+**Note:** it's necessary to raise a dummy `input.change` event in the case of the above in order to update the binding system when the value changes. See http://www.danyow.net/jquery-ui-datepicker-with-aurelia/ for an example. This will go into a utility module.
 
 ## Kendo-Templates
 Several of the Kendo UI controls use kendo-templates. 
