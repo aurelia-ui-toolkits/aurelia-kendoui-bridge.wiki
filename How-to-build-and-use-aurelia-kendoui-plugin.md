@@ -246,16 +246,32 @@ aurelia.use
 
 ### Section 3 - How to build this plugin and sample application - both in the same project
 
-***Beeing written ...***
+At this point it makes a lot of sense to stop looking at all details and go back to a very high level view of this "combo" (plugin and consuming app in the same project).
 
+<p align=center>
+  <img src="http://i.imgur.com/mS8X0tT.png"></img>
+</p>
 
+##### This relationship between the sample app and the plugin is established as follows below. 
 
+In the standard situation - like the case with [Aurelia-Skeleton-Navigation](https://github.com/aurelia/skeleton-navigation) app, the application's bootstraping process starts in the **`index.html`** file by loading the two generated files:
 
+<p align=center>
+  <img src="http://i.imgur.com/52molyN.png"></img>
+</p>
 
+In our specific case, the **`index.file`** is constructed differently - as shown on the following screen shot:
 
+<p align=center>
+  <img src="http://i.imgur.com/p3iphBN.png"></img>
+</p>
 
+This "dynamically constructed" instance of the system.js class allows this sample to use the name of the plugin **as specified in the package.json** file rather than depending on the more static specification of the plugin name that would have to exist in jspm directory or in github - like the case with defining the access to kendo-ui-core module:
 
-
+```
+"telerik/kendo-ui-core": "github:telerik/kendo-ui-core@^2015.3.930"
+``` 
+which is defined **[here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/sample/package.json#L13)**
 
 
 
@@ -296,3 +312,5 @@ aurelia.use
 <p align=center>
   <img src=""></img>
 </p>
+
+
