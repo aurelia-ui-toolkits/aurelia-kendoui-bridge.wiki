@@ -1,4 +1,4 @@
-The internal organization of his plugin is slightly different (we believe that it is more convenient) than Aurelia's **[standard plugin](https://github.com/aurelia/skeleton-plugin)**.
+The internal organization of this plugin is slightly different (we believe that it is more convenient) than Aurelia's **[standard plugin](https://github.com/aurelia/skeleton-plugin)**.
 
 <p align=center>
   <img src="http://i.imgur.com/Iw2OYhW.png"></img>
@@ -15,7 +15,7 @@ The following three sections describe the details of the plugin structure and bu
   <img src="http://i.imgur.com/H00z1jf.png"></img>
 </p>
 
-The plugin's **`src`** folder contains the **`common`**  subfolder with utilities used by mode than one KendoUI controls "wrapped" by this plugin. The class **`events.js`** for example handles the creation of "fake" input events that need to be created in order to allow Aurelia to handle the jQuery raised events. If this sounds confusing, please check the blog **[jquery-ui datepicker with Aurelia](http://www.danyow.net/jquery-ui-datepicker-with-aurelia/)** by **[Jeremy Danyow](http://www.danyow.net/)**
+The plugin's **`src`** folder contains the **`common`**  subfolder with utilities used by more than one KendoUI controls "wrapped" by this plugin. The class **`events.js`** for example handles the creation of "fake" input events that need to be created in order to allow Aurelia to handle the jQuery raised events. If this sounds confusing, please check the blog **[jquery-ui datepicker with Aurelia](http://www.danyow.net/jquery-ui-datepicker-with-aurelia/)** by **[Jeremy Danyow](http://www.danyow.net/)**
 
 ```javascript
 function createEvent(name) {  
@@ -260,7 +260,7 @@ In the standard situation - like the case with [Aurelia-Skeleton-Navigation](htt
   <img src="http://i.imgur.com/52molyN.png"></img>
 </p>
 
-In our specific case, the **`index.file`** is constructed differently - as shown on the following screen shot:
+In our specific case, the **`index.html`** is constructed differently - as shown on the following screen shot:
 
 <p align=center>
   <img src="http://i.imgur.com/p3iphBN.png"></img>
