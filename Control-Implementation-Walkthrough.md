@@ -28,7 +28,7 @@ In the matching Aurelia development model, this same effect is achieved as
 ```
 <button au-kendo-button class="k-primary">Primary Button</button>
 ```
-where the **au-kendo-button** attribute is an **Aurelia Custom Attribute class** shown in the **Appendix** of this document.
+where the **au-kendo-button** attribute is an **Aurelia Custom Attribute class** shown in the **[Appendix](#appendix)** of this document.
 
 The screen-shot below is taken from the Kendo-Demo application that shows all KendoUI controls integrated with Aurelia.<button au-kendo-button class="k-primary">Primary Button</button>
 
