@@ -1,5 +1,7 @@
 
-This guide walks through the implementation of a simple Kendo UI control. Check the document **[How to build and use aurelia kendoui plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/How-to-build-and-use-aurelia-kendoui-plugin)** for more information on how the **[plugin itself](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin)** is constructed and organized
+This guide walks you through the implementation of a simple Kendo UI control. Check the document **[How to build and use aurelia kendoui plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/How-to-build-and-use-aurelia-kendoui-plugin)** for more information on how the **[plugin itself](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin)** is constructed and organized
+
+**Note**: Use **http://aurelia-ui-toolkits.github.io/demo-kendo** In order to get the direct view of the `sample/src` based "Plugin embedded" application.
 
 ## Top level categorization 
 
@@ -34,7 +36,7 @@ The screen-shot below is taken from the Kendo-Demo application that shows all Ke
 
 ***
 
-## Integration process overview
+## Integration process "cheat-sheet"
 
 Let's start with the definition of the **[Aurelia KendoUI Plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin)** internal structure.
 
@@ -44,33 +46,53 @@ Let's start with the definition of the **[Aurelia KendoUI Plugin](https://github
 </p>
 
 
-### 1. Plugin side
-For each KendoUI Control create a folder, named the same as the control (like `src/button` ) and create the code for either Custom Attribute, Custom Element or both - as shown in the **[Appendix](#appendix)** for the Button Custom Attribute. 
+### 1. Plugin section (folder `src`)
+- For each KendoUI Control create a folder, named the same as the control (like `src/button` ) and create the JavaScript file named after the control that contains the code for the Custom Attribute - as shown in the **[Appendix](#appendix)** for the Button Custom Attribute.
+ 
+- Create the file`src/index.js` that defines the interface between the plugin and the consuming application (contained in the `sample/src folder` in this example.
 
-### 2. Embedded applicatation side
-(see also **[How to build and use aurelia kendoui plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/How-to-build-and-use-aurelia-kendoui-plugin)**)
-
-
-***
-
-## Details of the integration process
+**Note**: see **[index.js](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/index.js) for the current version of this interface**
 
 
-Note that the rendering of all integrated controls is done by the "Embedded Sample Application" shown on the screenshot above - so that the the developer can instantly verify correctness of his implementation, or debug the code if needed.
+### 2. Embedded application section (folder `sample/src`)
 
-In addition the same "embedded application" is accessible as http://aurelia-ui-toolkits.github.io/demo-kendo/#/button
+- For each KendoUI Control create a folder, named the same as the control (like **`sample/src/button`** )
 
-The process of adding a new KendoUI control is illustrated next using the KendoUI button control as the example.
+- Using the Telerik's **[Kendo Demo site](http://demos.telerik.com/kendo-ui/button/index)** define the set of demo cases - choices for button control are shown below:
 
-***
+<p align=center>
+  <img src="http://i.imgur.com/4SBkTkl.png"></img>
+</p>
 
-### Step 1 adding the Button related files to the "embedded application"
+- Each demo case is implemented in Aurelia's standard way: **[view](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/sample/src/button/api.html)** and **[view-model](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/sample/src/button/api.js)** - these two specific references point to the  **Button API** demo case.
 
-#### 1.1 
+#### 2.1
+
+Add the "button routing section" to the file **[sample/src/app.js](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/sample/src/app.js)**
+
+```javascript
+...
+        },  {
+            route: 'button',
+            moduleId: 'button/index',
+            nav: true,
+            title: 'Button'
+        },  {
+...
+```
+
+This results with the appearance of the **button menu item** on the menubar:
+
+<p align=center>
+  <img src="http://i.imgur.com/RA6Crd6.png"></img>
+</p>
+
+
+#### 2.2 
 
 Add the `button` folder to the `sample/src` folder
 
-#### 1.2
+#### 2.23
 
 Create three pairs of HTML/JS files (views and vide models):
 - `api.html` and `api.js`
@@ -83,6 +105,41 @@ which create the `sidebar` for rendering the selection of various button use cas
   <img src="http://i.imgur.com/WFCDYRR.png"></img>
 </p>
 
+#### Step 2.4 
+Add the `sample/src/button/index.js` file (which defines the "sidebar navigation"
+
+```javascript
+import {useView} from 'aurelia-framework';
+
+@useView("shared/showcase.html")
+export class Index {
+
+    configureRouter(config, router) {
+        config.title = 'Button';
+        config.map([{
+            route: ['', 'basic-use'],
+            moduleId: './basic-use',
+            nav: true,
+            title: 'Basic Use'
+        }, {
+            route: 'images',
+            moduleId: './images',
+            nav: true,
+            title: 'Images'
+        }, {
+            route: 'api',
+            moduleId: './api',
+            nav: true,
+            title: 'API'
+        }, ]);
+
+        this.router = router;
+    }
+}
+
+```
+
+See also **[How to build and use aurelia kendoui plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/How-to-build-and-use-aurelia-kendoui-plugin)** to find more details.
 
 ***
 
