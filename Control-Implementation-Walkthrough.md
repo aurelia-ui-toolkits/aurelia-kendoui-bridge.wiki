@@ -34,20 +34,61 @@ The screen-shot below is taken from the Kendo-Demo application that shows all Ke
 
 ***
 
-## Step by step Kendo control integration process
+## Integration process overview
 
-In order to make this process easier to follow, let's start with the definition of the **[Aurelia KendoUI Plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin)** internal structure.
+Let's start with the definition of the **[Aurelia KendoUI Plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin)** internal structure.
 
 
 <p align=center>
   <img src="http://i.imgur.com/G0mOYfJ.png"></img>
 </p>
 
+
+### 1. Plugin side
+For each KendoUI Control create a folder, named the same as the control (like `src/button` ) and create the code for either Custom Attribute, Custom Element or both - as shown in the **[Appendix](#appendix)** for the Button Custom Attribute. 
+
+### 2. Embedded applicatation side
+(see also **[How to build and use aurelia kendoui plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/How-to-build-and-use-aurelia-kendoui-plugin)**)
+
+
 ***
 
-## Appendix
+## Details of the integration process
 
-Definition of the **`au-kendo-button`** Custom Element class:
+
+Note that the rendering of all integrated controls is done by the "Embedded Sample Application" shown on the screenshot above - so that the the developer can instantly verify correctness of his implementation, or debug the code if needed.
+
+In addition the same "embedded application" is accessible as http://aurelia-ui-toolkits.github.io/demo-kendo/#/button
+
+The process of adding a new KendoUI control is illustrated next using the KendoUI button control as the example.
+
+***
+
+### Step 1 adding the Button related files to the "embedded application"
+
+#### 1.1 
+
+Add the `button` folder to the `sample/src` folder
+
+#### 1.2
+
+Create three pairs of HTML/JS files (views and vide models):
+- `api.html` and `api.js`
+- `basic-use.html` and `basic-use.js`
+- `images.html` and `images.js`
+
+which create the `sidebar` for rendering the selection of various button use cases
+
+<p align=center>
+  <img src="http://i.imgur.com/WFCDYRR.png"></img>
+</p>
+
+
+***
+
+## <a name="appendix"></a>  Appendix
+
+Definition of the **`au-kendo-button`** Custom Attribute class:
 
 ```javascript
 import {customAttribute, bindable, inject} from 'aurelia-framework';
