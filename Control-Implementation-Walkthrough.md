@@ -7,7 +7,7 @@ This guide walks you through the implementation of a simple Kendo UI control. Ch
 
 KendoUI controls are **integrated** with  Aurelia using either `Custom Attributes` or `Custom Element` approach. In order to do that we need to know when to use either approach. A simple rule of thumb is this
 
-##### If the KendoUI control is a "sub-class" of an HTML `<input` control (button being a good example) we will use the `Custom Attributes` approach. In all other cases, we will use the `Custom Element` (likely combined with `Custom Attributes`) approach.
+**If the KendoUI control is a "sub-class" of an HTML `<input` control (button being a good example) we will use the `Custom Attributes` approach. In all other cases, we will use the `Custom Element` (likely combined with `Custom Attributes` approach).**
 
 ***
 
