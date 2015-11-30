@@ -92,7 +92,7 @@ This results with the appearance of the **button menu item** on the menubar:
 
 Add the `button` folder to the `sample/src` folder
 
-#### 2.23
+#### 2.3
 
 Create three pairs of HTML/JS files (views and vide models):
 - `api.html` and `api.js`
