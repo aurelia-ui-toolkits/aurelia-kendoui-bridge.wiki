@@ -94,7 +94,7 @@ Add the `button` folder to the `sample/src` folder
 
 #### 2.3
 
-Create three pairs of HTML/JS files (views and vide models):
+Create three pairs of HTML/JS files (views and view models):
 - `api.html` and `api.js`
 - `basic-use.html` and `basic-use.js`
 - `images.html` and `images.js`
