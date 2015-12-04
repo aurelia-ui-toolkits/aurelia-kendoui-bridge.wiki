@@ -16,7 +16,7 @@ We ultimately want to have this API for our grid:
   </au-kendo-grid>
 </template>
 ```
-
+<br>
 We'd like to use the Aurelia binding system within the Kendo Grid. So we have to find a way to "override" Kendo's templating system and trigger aurelia-templating to do its thing instead.
 
 
