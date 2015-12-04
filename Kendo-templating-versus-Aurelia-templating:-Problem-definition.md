@@ -5,6 +5,7 @@
 Kendo Grid supports [row templates](http://demos.telerik.com/kendo-ui/grid/rowtemplate) which uses the kendo templating system to bind html to the row context. 
 
 We ultimately want to have this API for our grid:
+
 ```
 <template>
   <au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="true" sortable.bind="true">
