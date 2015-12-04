@@ -1,3 +1,7 @@
+***Note: this article is defining the problem that is discussed in details [here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Templating-in-the-context-of-aurelia-kendoui-plugin)***
+
+***
+
 Kendo Grid supports [row templates](http://demos.telerik.com/kendo-ui/grid/rowtemplate) which uses the kendo templating system to bind html to the row context. 
 
 We ultimately want to have this API for our grid:
