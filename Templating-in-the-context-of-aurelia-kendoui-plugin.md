@@ -12,3 +12,26 @@ Note: this article is expected to be fairly long as it will cover several import
 It is likely that it will be decomposed into several articles when done
 
 ***
+
+### Comments on KendoUI Templating concepts
+
+The "Rendering Raw Values" concept is perfectly clear:
+
+```html
+    <div id="example"></div>
+    <script>
+        var template = kendo.template("<div id='box'>#= firstName #</div>");
+        var data = { firstName: "Todd" }; //A value in JavaScript/JSON
+        var result = template(data); /Pass the data to the compiled template
+        $("#example").html(result); //display the result
+    </script>
+```
+
+The declaration of 
+
+```html
+var template = kendo.template("<div id='box'>#= firstName #</div>");
+```
+
+
+
