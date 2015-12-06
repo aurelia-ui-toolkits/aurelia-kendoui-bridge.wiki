@@ -109,7 +109,7 @@ $("#gridId").kendoGrid({
 });
 ```
 
-Note a bit mode complex JSON based grid definition:
+Note a bit more complex JSON based grid definition:
 - **grid items are fetched from a remote source**
 ```
     dataSource: {
