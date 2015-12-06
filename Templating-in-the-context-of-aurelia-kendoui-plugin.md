@@ -1,5 +1,7 @@
 ... being written
 ![](http://i.imgur.com/6uBrBU1.png)
+***
+#### Before reading anything below, read this [Kendo grid walkthrough](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/KendoUI-Grid-walthrough).
 
 ***
 Note: this article is expected to be fairly long as it will cover several important areas:
