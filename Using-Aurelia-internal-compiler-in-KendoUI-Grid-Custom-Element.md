@@ -1,10 +1,43 @@
 This article discusses the organization and function of the **[KendoUI Grid Custom Element](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js)** used in **[Aurelia-KendoUI plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin)** 
 
-To make this discussion easier to follow, we will use the **[KendoUI Basic usage demo](http://demos.telerik.com/kendo-ui/grid/index)** defined in [Appendix 1](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element/#appendix-1) below
+To make this discussion easier to follow, we will use the **[KendoUI Basic usage demo](http://demos.telerik.com/kendo-ui/grid/index)** defined in **[Appendix 1](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element/#appendix-1)** below
 
 
 
 ### Appendix 1
+
+#### Notes on this grid sample
+
+###### 1. The grid "layout" is defined with the `columns` JSON array
+```
+                columns: [{
+                    template: "<div class='customer-photo'" +
+                              "style='background-image: url(../content/web/Customers/#:data.CustomerID#.jpg);'></div>" +
+                              "<div class='customer-name'>#: ContactName #</div>",
+                    field: "ContactName",
+                    title: "Contact Name",
+                    width: 240
+                }, {
+                    field: "ContactTitle",
+                    title: "Contact Title"
+                }, {
+                    field: "CompanyName",
+                    title: "Company Name"
+                }, {
+                    field: "Country",
+                    width: 150
+                }]
+```
+
+###### 2.Grid data is define via KendoUI `datasource` object
+```
+                dataSource: {
+                    type: "odata",
+                    transport: {
+                        read: "//demos.telerik.com/kendo-ui/service/Northwind.svc/Customers"
+                    },
+                }
+```
 
 ```html
 <div id="example">
