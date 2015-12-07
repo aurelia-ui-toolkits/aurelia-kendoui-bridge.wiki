@@ -1,6 +1,6 @@
 This article discusses the organization and function of the **[KendoUI Grid Custom Element](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js)** used in **[Aurelia-KendoUI plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin)** 
 
-To make this discussion easier to follow, we will use the **[KendoUI Basic usage demo](http://demos.telerik.com/kendo-ui/grid/index)** defined in **[Appendix 1](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element/#appendix-1)** below
+To make this discussion easier to follow, we will use the **[KendoUI Basic usage demo](http://demos.telerik.com/kendo-ui/grid/index)** defined in **[Appendix 1](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element/#appendix-1)** below as a **model**.
 
 
 
