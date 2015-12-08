@@ -44,6 +44,9 @@ Instead of building that Aurelia Component from scratch, we will dissect the **[
 
 The complete code of this wrapper is attached to this document in **[Appendix 2](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element#appendix-2)**.
 
+## To be continued ...
+
+* * *
 ### Appendix 1
 
 ![](http://i.imgur.com/Khtz6q1.png)
