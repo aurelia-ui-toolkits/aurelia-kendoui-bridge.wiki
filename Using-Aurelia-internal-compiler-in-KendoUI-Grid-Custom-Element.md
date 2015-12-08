@@ -38,7 +38,7 @@ export class BasicUse {
 ```
 **we want to create an Aurelia Component** (often referred to as a wrapper) that would **process** the Aurelia definition of the grid sample in the form of a *view* and *view-model* pair (`basic-use.htm` - `basic-use.js` defined above) and **translate that definition to KendoUI native representation** shown in [Appendix 1](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element/#appendix-1)
 
-This just described process is a core feature of Aurelia, used in many contexts including this one: **[Creating Components](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)** 
+This just described process is a core feature of Aurelia, used in many contexts including this one - described in **[Creating Components](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)**. 
 
 Instead of building that Aurelia Component from scratch, we will dissect the **[existing code](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js)** which is a part of the Aurelia-Toolkits Aurelia-KendoUI plugin (see the live demo of an application using this plugin **[here](http://aurelia-ui-toolkits.github.io/demo-kendo/#/grid)**.
 
