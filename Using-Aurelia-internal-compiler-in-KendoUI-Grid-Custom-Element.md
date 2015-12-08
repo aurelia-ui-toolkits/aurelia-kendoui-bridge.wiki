@@ -36,7 +36,7 @@ export class BasicUse {
   }
 }
 ```
-**we want to create an Aurelia Component** (often referred to as a wrapper) that would **process** the Aurelia definition of the grid sample in the form of a *view* and *view-model* pair (`basic-use.htm` - `basic-use.js` defined **[above](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element#view-basic-usehtm)**) and render the same output as the KendoUI code shown in [Appendix 1](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element/#appendix-1)
+**we want to create an Aurelia Component** (often referred to as a wrapper) that would **process** the Aurelia definition of the grid sample in the form of a *view* and *view-model* pair (`basic-use.htm` - `basic-use.js` defined **[above](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element#view-basic-usehtm)**) and **render the same output as the KendoUI code** shown in [Appendix 1](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element/#appendix-1)
 
 This just described process is a core feature of Aurelia, used in many contexts including this one - described in **[Creating Components](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)**. 
 
