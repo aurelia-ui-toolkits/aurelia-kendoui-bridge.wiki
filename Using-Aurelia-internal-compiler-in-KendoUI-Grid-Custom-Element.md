@@ -69,8 +69,75 @@ and we want to define it in **Aurelia style** - like this
 ```
 Our design uses two Aurelia **[Custom Elements](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)** `<au-kendo-grid>` and `au-kendo-grid-col` which are necessary and sufficient to completely define this sample grid and at the same time present the solution in the standard Aurelia way, consistent with Aurelia programming methodology.
 
-Let's analyze the content of the **[grid.js](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js)** file to explain how 
+Let's analyze the content of the **[grid.js](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js)** file to explain how to process (***compile***) the **[above html code](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element#kendo-grid-sample-view)**
 
+Here is how Rob Eisenberg explains the compilation process using the **[`@processContent` decorator](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L9-L12)**:
+```html`
+@processContent((compiler, resources, element, instruction) => {
+  parseUserTemplate(element, resources, instruction);
+  return true;
+})
+```
+> Using @processContent allows you to hook into the owning view's compilation process. When the custom element is used in a view, the content that is placed inside of that element can be "custom compiled" using the processContent decorator. Your custom function will receive an instance of Aurelia's compiler, the ViewResources dictionary which stores all custom elements and attributes that are visibly scoped to that owning view (needed if you want to compile something), the element whose content is being processed, and the internal compiler "instruction unit" that stores all the data the compiler extracts for your custom element. 
+> 
+> You can use this instruction object to "cache" or store any custom data that you process in your function, so that you can read it later when the element gets instantiated. To get access to this later, you can have the TargetInstruction injected into the constructor of your element.
+> 
+> The custom element code you linked is using this technique to efficiently extract the kendo grid columns from the element content during compilation. In the constructor, it retrieves the extracted info with:
+
+> ```html
+this.columns = targetInstruction.behaviorInstructions[0].kendoGridColumns;
+```
+> (see **[this line](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L39)**)
+
+> However, the same effect is done more safely  with `targetInstruction.elementInstruction.kendoGridColumns`
+(the first behavior instruction is likely to be the element instruction, but isn't guaranteed)
+>
+>Notice that the **[extracted columns](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L39)** are passed along to create the **[options object in getOptions](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L9)**.
+
+>The rest is fairly kendo-specific.
+
+> There's some interesting code in the **[dataBound callback](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L78-L102)** from kendo (copied below for reading convenience.
+> 
+> ```javascript
+       dataBound: (e) => {
+        // After data binding we need to find the rows and the associated
+        // data context using the row UID
+        let tbody = e.sender.tbody[0];
+        let rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+>
+        rows.forEach(row => {
+          let uid = row.getAttribute('data-uid');
+          let data = e.sender.dataSource.data();
+          // Get the row...
+          let ctx = find(data, (item) => { return item.uid === uid; }, this);
+          let cellctx = { $item: ctx, $parent: this.$parent };
+          // Replace any switched out html
+          row.innerHTML = row.innerHTML.replace(/!{/g, '${');
+>
+          let view = this.compiler.compile(row);
+          let viewSlot = new ViewSlot(row, false);
+          viewSlot.add(view);
+          viewSlot.bind(cellctx);
+          viewSlot.attached();
+          // Remove the original row
+          row.parentNode.removeChild(row);
+          return viewSlot;
+        });
+      }
+> ```
+> 
+>I assumed this relates to (describes the action taking place - ***words added by Nik***) when kendo binds the grid.
+>
+>The code in here is attempting to treat each row of the grid as a template, compiling it, etc.
+>
+>However, **that code isn't correct.**
+
+>Calling compile doesn't generate a View. It generates a ViewFactory. Instead of using the compiler here, you probably want to use the TemplatingEngine's enhance capability with takes exisitng HTML and "enhances it" with Aurelia's abilities. That will take html in and return a View. This is fairly low level at this point.
+>
+>Once you have a View instance, you will need to manage it's lifecycle (bind, attached, detached, unbind) yourself.
+It has methods for each of those lifecycle events that you can call.
+>
+>You probably want to keep the collection of views and associate them with the table rows so that you can call those methods at the appropriate time if data changes.
 
 * * *
 ### Appendix 1
