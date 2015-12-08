@@ -8,14 +8,14 @@ Our analysis here addresses the following problem: **Starting** with the Custom 
 ##### View (`basic-use.htm`)
 ```html
 <au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="true" sortable.bind="true">
-  <au-kendo-grid-col title="Contact Name" field="ContactName">
-    <div class='customer-photo' css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${$item.CustomerID}.jpg);"></div>
-    <div class='customer-name'>${ContactName}</div>
-  </au-kendo-grid-col>
-  <au-kendo-grid-col title="Contact Name" field="ContactName"></au-kendo-grid-col>
-  <au-kendo-grid-col title="Contact Title" field="ContactTitle"></au-kendo-grid-col>
-  <au-kendo-grid-col title="Company Name" field="CompanyName"></au-kendo-grid-col>
-  <au-kendo-grid-col field="Country"></au-kendo-grid-col>
+    <au-kendo-grid-col title="Contact Name" field="ContactName">
+        <div class='customer-photo' css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${$item.CustomerID}.jpg);"></div>
+        <div class='customer-name'>${ContactName}</div>
+    </au-kendo-grid-col>
+    <au-kendo-grid-col title="Contact Name" field="ContactName"></au-kendo-grid-col>
+    <au-kendo-grid-col title="Contact Title" field="ContactTitle"></au-kendo-grid-col>
+    <au-kendo-grid-col title="Company Name" field="CompanyName"></au-kendo-grid-col>
+    <au-kendo-grid-col field="Country"></au-kendo-grid-col>
 </au-kendo-grid>
 ```
 
@@ -44,7 +44,33 @@ Instead of building that Aurelia Component from scratch, we will dissect the **[
 
 The complete code of this wrapper is attached to this document in **[Appendix 2](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element#appendix-2)**.
 
-## To be continued ...
+* * * 
+
+### Problem solution as implemented by Charles and explained by Rob
+
+Our sample grid consists of five columns as shown below:
+
+![](http://i.imgur.com/rY5sTH2.png)
+
+and we want to define it in **Aurelia style** - like this
+
+##### Kendo Grid Sample `view`
+```html
+<au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="true" sortable.bind="true">
+    <au-kendo-grid-col title="Contact Name" field="ContactName">
+        <div class='customer-photo' css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${$item.CustomerID}.jpg);"></div>
+        <div class='customer-name'>${ContactName}</div>
+    </au-kendo-grid-col>
+    <au-kendo-grid-col title="Contact Name" field="ContactName"></au-kendo-grid-col>
+    <au-kendo-grid-col title="Contact Title" field="ContactTitle"></au-kendo-grid-col>
+    <au-kendo-grid-col title="Company Name" field="CompanyName"></au-kendo-grid-col>
+    <au-kendo-grid-col field="Country"></au-kendo-grid-col>
+</au-kendo-grid>
+```
+Our design uses two Aurelia **[Custom Elements](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)** `<au-kendo-grid>` and `au-kendo-grid-col` which are necessary and sufficient to completely define this sample grid and at the same time present the solution in the standard Aurelia way, consistent with Aurelia programming methodology.
+
+Let's analyze the content of the **[grid.js](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js)** file to explain how 
+
 
 * * *
 ### Appendix 1
