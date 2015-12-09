@@ -166,6 +166,21 @@ It has methods for each of those lifecycle events that you can call.
 >
 >You probably want to keep the collection of views and associate them with the table rows so that you can call those methods at the appropriate time if data changes.
 
+
+----------------------- comments on enhance ---------------------
+
+In the current Grid implementation, we use Aurelia's [view-compiler](https://github.com/aurelia/templating/blob/master/src/view-compiler.js) from the `templating` repository. When we run `compile` on this view-compiler with a template as a string, a `ViewFactory` is returned. With this `ViewFactory`, `Views` can be created using the `create` function on the `ViewFactory`.
+
+This is inefficient because we already have Views (table rows `<tr>` tags [here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L82)), so we don't need a `ViewFactory` to create `Views` for us.
+
+Aurelia's `enhance` function, inside the [templating-engine](https://github.com/aurelia/templating/blob/master/src/templating-engine.js) of the `templating` repository, allows us to pass in an existing element. In our example these are the `<tr>` elements. Aurelia still `compiles` this, but this time the existing element is modified. Instead of giving us back a `ViewFactory`, it gives us back a `View` instance.
+
+On the `View` instance we can call the "lifecycle functions", such as bind, attached, unbind, detached. When we use custom elements inside Aurelia, I believe the Router takes care of calling these functions for us. But, because we "compile" elements after the Router has already done its thing, we have to manually handle the lifecycle of the `View`.
+
+We do this already in the current Grid implementation [here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L96-L97). We did this on a `View` returned from the `ViewFactory` returned from the `view-compiler`. Now we call these lifecycle functions on the `View` returned from the `enhance` function.
+
+-----------------------------------------------------------------
+
 * * *
 ### Appendix 1
 
