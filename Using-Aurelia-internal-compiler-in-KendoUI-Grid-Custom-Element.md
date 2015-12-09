@@ -5,17 +5,17 @@ To make this discussion easier to follow, we will use the **[KendoUI Basic usage
 ### Problem statement
 Our analysis here addresses the following problem: **Starting** with the Custom Element based Aurelia representation of the KendoUI Grid (which is shown in the [Appendix 1](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element/#appendix-1))
 
-##### View (`basic-use.htm`)
+##### View (`basic-use.html`)
 ```html
-<au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="true" sortable.bind="true">
-    <au-kendo-grid-col title="Contact Name" field="ContactName">
-        <div class='customer-photo' css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${$item.CustomerID}.jpg);"></div>
-        <div class='customer-name'>${ContactName}</div>
-    </au-kendo-grid-col>
-    <au-kendo-grid-col title="Contact Name" field="ContactName"></au-kendo-grid-col>
-    <au-kendo-grid-col title="Contact Title" field="ContactTitle"></au-kendo-grid-col>
-    <au-kendo-grid-col title="Company Name" field="CompanyName"></au-kendo-grid-col>
-    <au-kendo-grid-col field="Country"></au-kendo-grid-col>
+<au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="pageable" sortable.bind="true">
+  <au-col title="Contact Name" field="ContactName">
+    <div class='customer-photo' css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
+    <div class='customer-name'>${ContactName}</div>
+  </au-col>
+  <au-col title="Contact Name" field="ContactName"></au-col>
+  <au-col title="Contact Title" field="ContactTitle"></au-col>
+  <au-col title="Company Name" field="CompanyName"></au-col>
+  <au-col field="Country"></au-col>
 </au-kendo-grid>
 ```
 
