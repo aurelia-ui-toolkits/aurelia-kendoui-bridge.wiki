@@ -56,27 +56,27 @@ and we want to define it in **Aurelia style** - like this
 
 ##### Kendo Grid "Basic use" `view`
 ```html
-         <au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="pageable" sortable.bind="true">
-            <au-col title="Contact Name" field="ContactName">
-              <div class='customer-photo' css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
-              <div class='customer-name'>${ContactName}</div>
-            </au-col>
-            <au-col title="Contact Name" field="ContactName"></au-col>
-            <au-col title="Contact Title" field="ContactTitle"></au-col>
-            <au-col title="Company Name" field="CompanyName"></au-col>
-            <au-col field="Country"></au-col>
-        </au-kendo-grid>
+<au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="pageable" sortable.bind="true">
+  <au-col title="Contact Name" field="ContactName">
+    <div class='customer-photo' css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
+    <div class='customer-name'>${ContactName}</div>
+  </au-col>
+  <au-col title="Contact Name" field="ContactName"></au-col>
+  <au-col title="Contact Title" field="ContactTitle"></au-col>
+  <au-col title="Company Name" field="CompanyName"></au-col>
+  <au-col field="Country"></au-col>
+</au-kendo-grid>
 ```
-Our design uses Aurelia **[Custom Element](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)** `<au-kendo-grid>` with "auxiliary" HTML tag `<au-co>l` which are necessary and sufficient to completely define this sample grid and at the same time present the solution in the standard Aurelia way, consistent with Aurelia programming methodology.
+Our design uses Aurelia **[Custom Element](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)** `<au-kendo-grid>` with an "auxiliary" HTML tag `<au-col>` which are necessary and sufficient to completely define this sample grid and at the same time present the solution in the standard Aurelia way, consistent with Aurelia programming methodology.
 
-***Note:*** _The `<au-col>` is not an Aurelia custom element. It is just an HTML tag, which is used to extract column definition data from the grid view_
+**Note:** As mentioned above, the `<au-col>` is not an Aurelia custom element, it is an HTML tag, used to extract column definition data from the **[grid view](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element#kendo-grid-basic-use-view)** (see **[parseUserTemplate function](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L103-L125)** for details).
 
--------------- comments on the above paragraph ------------------
+After extracting these "auxiliary" `<au-col>` tags , and converting into javascript objects, the entire content of the **[`<au-kendo-grid>`](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element#kendo-grid-sample-view)** custom element is [emptied](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L120). We convert the <au-kendo-grid-col> tags into javascript objects, so we can pass these onto the Kendo grid as the **[`columns`](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L124)** property.
 
-We actually use one Aurelia custom element: au-kendo-grid. The au-kendo-grid-col is not an Aurelia custom element. It is just an HTML tag, which is used to extract column definition data from. This happens in the [parseUserTemplate function](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L126-L150). After we have extracted these au-kendo-grid-col tags, and have converted them into javascript objects, the tags (or more specifically, the entire content of the au-kendo-grid custom element), is [emptied](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L147). We convert the <au-kendo-grid-col> tags into javascript objects, so we can pass these onto the Kendo grid as the `columns` property. Some examples:
+ Some examples:
 
 **Example 1**
-`<au-kendo-grid-col Title="Name" Field="FullName"></au-kendo-grid-col>`
+`<au-col Title="Name" Field="FullName"></au-col>`
 is converted to
 ```
 {
@@ -86,7 +86,7 @@ is converted to
 ```
 
 **Example 2**
-`<au-kendo-grid-col Title="Name">${Id}</au-kendo-grid-col>`
+`<au-col Title="Name">${Id}</au-col>`
 is converted to
 ```
 {
@@ -95,86 +95,11 @@ is converted to
 }
 ```
 
-These javascript objects are correct column definitions, that we can pass onto the Kendo Grid via the [columns property](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L58)
+These javascript objects are correct column definitions, that we can pass onto the Kendo Grid via the [columns property](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L67)
 
--------------------------------------------------
+***
 
-Let's analyze the content of the **[grid.js](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js)** file to explain how to process (***compile***) the **[above html code](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element#kendo-grid-sample-view)**
-
-Here is how Rob Eisenberg explains the compilation process using the **[`@processContent` decorator](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L9-L12)**:
-```html`
-@processContent((compiler, resources, element, instruction) => {
-  parseUserTemplate(element, resources, instruction);
-  return true;
-})
-```
-> Using @processContent allows you to hook into the owning view's compilation process. When the custom element is used in a view, the content that is placed inside of that element can be "custom compiled" using the processContent decorator. Your custom function will receive an instance of Aurelia's compiler, the ViewResources dictionary which stores all custom elements and attributes that are visibly scoped to that owning view (needed if you want to compile something), the element whose content is being processed, and the internal compiler "instruction unit" that stores all the data the compiler extracts for your custom element. 
-> 
-> You can use this instruction object to "cache" or store any custom data that you process in your function, so that you can read it later when the element gets instantiated. To get access to this later, you can have the TargetInstruction injected into the constructor of your element.
-> 
-> The custom element code you linked is using this technique to efficiently extract the kendo grid columns from the element content during compilation. In the constructor, it retrieves the extracted info with:
-
-> ```html
-this.columns = targetInstruction.behaviorInstructions[0].kendoGridColumns;
-```
-> (see **[this line](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L39)**)
-
-> However, the same effect is done more safely  with `targetInstruction.elementInstruction.kendoGridColumns`
-(the first behavior instruction is likely to be the element instruction, but isn't guaranteed)
->
->Notice that the **[extracted columns](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L39)** are passed along to create the **[options object in getOptions](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L9)**.
-
->The rest is fairly kendo-specific.
-
-> There's some interesting code in the **[dataBound callback](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L78-L102)** from kendo (copied below for reading convenience.
-> 
-> ```javascript
-       dataBound: (e) => {
-        // After data binding we need to find the rows and the associated
-        // data context using the row UID
-        let tbody = e.sender.tbody[0];
-        let rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
->
-        rows.forEach(row => {
-          let uid = row.getAttribute('data-uid');
-          let data = e.sender.dataSource.data();
-          // Get the row...
-          let ctx = find(data, (item) => { return item.uid === uid; }, this);
-          let cellctx = { $item: ctx, $parent: this.$parent };
-          // Replace any switched out html
-          row.innerHTML = row.innerHTML.replace(/!{/g, '${');
->
-          let view = this.compiler.compile(row);
-          let viewSlot = new ViewSlot(row, false);
-          viewSlot.add(view);
-          viewSlot.bind(cellctx);
-          viewSlot.attached();
-          // Remove the original row
-          row.parentNode.removeChild(row);
-          return viewSlot;
-        });
-      }
-> ```
-> 
->I assumed this relates to (describes the action taking place - ***words added by Nik***) when kendo binds the grid.
->
->The code in here is attempting to treat each row of the grid as a template, compiling it, etc.
->
->However, **that code isn't correct.**
-
->Calling compile doesn't generate a View. It generates a ViewFactory. Instead of using the compiler here, you probably want to use the TemplatingEngine's enhance capability with takes exisitng HTML and "enhances it" with Aurelia's abilities. That will take html in and return a View. This is fairly low level at this point.
->
->Once you have a View instance, you will need to manage it's lifecycle (bind, attached, detached, unbind) yourself.
-It has methods for each of those lifecycle events that you can call.
->
->You probably want to keep the collection of views and associate them with the table rows so that you can call those methods at the appropriate time if data changes.
-
-
------------------------ comments on enhance ---------------------
-
-In the current Grid implementation, we use Aurelia's [view-compiler](https://github.com/aurelia/templating/blob/master/src/view-compiler.js) from the `templating` repository. When we run `compile` on this view-compiler with a template as a string, a `ViewFactory` is returned. With this `ViewFactory`, `Views` can be created using the `create` function on the `ViewFactory`.
-
-This is inefficient because we already have Views (table rows `<tr>` tags [here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L82)), so we don't need a `ViewFactory` to create `Views` for us.
+#### A few words on using Aurelia `enhance` feature.
 
 Aurelia's `enhance` function, inside the [templating-engine](https://github.com/aurelia/templating/blob/master/src/templating-engine.js) of the `templating` repository, allows us to pass in an existing element. In our example these are the `<tr>` elements. Aurelia still `compiles` this, but this time the existing element is modified. Instead of giving us back a `ViewFactory`, it gives us back a `View` instance.
 
@@ -232,7 +157,7 @@ We do this already in the current Grid implementation [here](https://github.com/
                     transport: {
                         read: "//demos.telerik.com/kendo-ui/service/Northwind.svc/Customers"
                     },
-                    pageSize: 20
+                    pageSize: 5
                 },
                 height: 550,
                 groupable: true,
@@ -295,18 +220,20 @@ We do this already in the current Grid implementation [here](https://github.com/
 
 ```javascript
 import {inject, customElement, processContent, bindable, TargetInstruction} from 'aurelia-framework';
-import {ViewSlot} from 'aurelia-templating';
-import {Compiler} from '../common/compiler';
 import {pruneOptions} from '../common/options';
+import {TemplateCompiler} from '../common/template-compiler';
 import 'jquery';
 import 'kendo-ui/js/kendo.grid.min';
 
 @customElement('au-kendo-grid')
 @processContent((compiler, resources, element, instruction) => {
-  parseUserTemplate(element, resources, instruction);
-  return true;
+  let initFromTable = isInitFromTable(element);
+  if (!initFromTable) {
+    parseUserTemplate(element, resources, instruction);
+  }
+  return initFromTable;
 })
-@inject(Element, Compiler, TargetInstruction)
+@inject(Element, TemplateCompiler, TargetInstruction)
 export class Grid {
 
   columns = null;
@@ -326,18 +253,25 @@ export class Grid {
   @bindable sort;
   @bindable group;
   @bindable dataSource;
+  @bindable scrollable;
+  @bindable toolbar;
 
   @bindable groupable = true;
 
-  constructor(element, compiler, targetInstruction) {
+  constructor(element, templateCompiler, targetInstruction) {
     this.element = element;
-    this.compiler = compiler;
+    this.templateCompiler = templateCompiler;
     this.columns = targetInstruction.behaviorInstructions[0].kendoGridColumns;
   }
 
   bind(ctx) {
-    this._component = $(this.element).kendoGrid(this.getOptions()).data('kendoGrid');
-    this.$parent = ctx;
+    this.templateCompiler.initialize(ctx);
+
+    // init grid on the <table> tag if initialization is from table
+    // else, just use the root element
+    let target = isInitFromTable(this.element) ? this.element.children[0] : this.element;
+
+    this._component = $(target).kendoGrid(this.getOptions()).data('kendoGrid');
   }
 
   detached() {
@@ -355,9 +289,12 @@ export class Grid {
       delay: this.delay,
       enable: this.enable,
       filter: this.filter,
+      filterable: this.filterable,
       fixedGroupTemplate: this.fixedGroupTemplate,
       groupTemplate: this.groupTemplate,
       height: this.height,
+      pageable: this.pageable,
+      scrollable: this.scrollable,
       highlightFirst: this.highlightFirst,
       ignoreCase: this.ignoreCase,
       minLength: this.minLength,
@@ -371,31 +308,7 @@ export class Grid {
       template: this.template,
       valuePrimitive: this.valuePrimitive,
       virtual: this.virtual,
-      dataBound: (e) => {
-        // After data binding we need to find the rows and the associated
-        // data context using the row UID
-        let tbody = e.sender.tbody[0];
-        let rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
-
-        rows.forEach(row => {
-          let uid = row.getAttribute('data-uid');
-          let data = e.sender.dataSource.data();
-          // Get the row...
-          let ctx = find(data, (item) => { return item.uid === uid; }, this);
-          let cellctx = { $item: ctx, $parent: this.$parent };
-          // Replace any switched out html
-          row.innerHTML = row.innerHTML.replace(/!{/g, '${');
-
-          let view = this.compiler.compile(row);
-          let viewSlot = new ViewSlot(row, false);
-          viewSlot.add(view);
-          viewSlot.bind(cellctx);
-          viewSlot.attached();
-          // Remove the original row
-          row.parentNode.removeChild(row);
-          return viewSlot;
-        });
-      }
+      toolbar: this.toolbar
     });
 
     return Object.assign({}, this.options, options);
@@ -408,33 +321,18 @@ export class Grid {
   }
 }
 
-
-// these functions are not inside the kendo grid class because @processContent needs to call parseUserTemplate
-// consider them 'static' functions
-function find(arr, test, ctx) {
-  let result = null;
-  arr.some(function(el, i) {
-    return test.call(ctx, el, i, arr) ? ((result = el), true) : false;
-  });
-  return result;
-}
-
 function parseUserTemplate(element, resources, instruction) {
   // Pull all of the attributes off the kendo-grid-col element
-  let columns = Array.prototype.slice.call(element.querySelectorAll('au-kendo-grid-col'));
-  let colSpecs = columns.map(col => {
+  let columns = Array.prototype.slice.call(element.querySelectorAll('au-col'));
+  let colSpecs = columns.map(column => {
     let obj = {};
 
-    for (let i = col.attributes.length - 1; i >= 0; i--) {
-      let attr = col.attributes.item(i);
+    for (let i = column.attributes.length - 1; i >= 0; i--) {
+      let attr = column.attributes.item(i);
       obj[attr.name] = attr.value;
     }
 
-    // if (obj.field) {
-    //   obj.template = col.innerHTML;
-    // }
-
-    parseCellTemplate(col, obj);
+    parseCellTemplate(column, obj);
 
     return obj;
   });
@@ -442,14 +340,24 @@ function parseUserTemplate(element, resources, instruction) {
   // Remove any inner HTML from the element - we don't want it in the DOM
   element.innerHTML = '';
 
+  // set the column definitions object on the instruction, so it can be retreived
+  // from within the Grid view-model
   instruction.kendoGridColumns = colSpecs;
 }
 
+// checks if there are HTML tags inside of au-kendo-grid-col
+// and sets this content as the "template" of the column specification
 function parseCellTemplate(element, spec) {
-  // Hack to avoid kendo hijacking Aurelia interpolations - need a good workaround for this
   if (element.childNodes.length > 0) {
-    spec.template = element.innerHTML.replace(/\${/g, '!{');
+    spec.template = element.innerHTML;
   }
+}
+
+// if the first child node is a table tag
+// then the user wants to initialize the Kendo Grid from an
+// existing table
+function isInitFromTable(element) {
+  return element.children.length > 0 && element.children[0].nodeName === 'TABLE';
 }
 
 ```
