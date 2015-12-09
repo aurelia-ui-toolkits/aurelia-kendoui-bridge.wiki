@@ -46,8 +46,7 @@ The complete code of this wrapper is attached to this document in **[Appendix 2]
 
 * * * 
 
-### Problem solution as implemented by Charles and explained by Rob
-
+### Problem solution
 Our sample grid consists of five columns as shown below:
 
 ![](http://i.imgur.com/rY5sTH2.png)
