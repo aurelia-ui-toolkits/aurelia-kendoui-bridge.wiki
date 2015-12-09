@@ -69,6 +69,33 @@ and we want to define it in **Aurelia style** - like this
 ```
 Our design uses two Aurelia **[Custom Elements](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)** `<au-kendo-grid>` and `au-kendo-grid-col` which are necessary and sufficient to completely define this sample grid and at the same time present the solution in the standard Aurelia way, consistent with Aurelia programming methodology.
 
+----^
+We actually use one Aurelia custom element: au-kendo-grid. The au-kendo-grid-col is not an Aurelia custom element. It is just an HTML tag, which is used to extract column definition data from. This happens in the [parseUserTemplate function](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L126-L150). After we have extracted these au-kendo-grid-col tags, and have converted them into javascript objects, the tags (or more specifically, the entire content of the au-kendo-grid custom element), is [emptied](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L147). We convert the <au-kendo-grid-col> tags into javascript objects, so we can pass these onto the Kendo grid as the `columns` property. Some examples:
+
+**Example 1**
+`<au-kendo-grid-col Title="Name" Field="FullName"></au-kendo-grid-col>`
+is converted to
+```
+{
+   Title: "Name",
+   Field: "FullName"
+}
+```
+
+**Example 2**
+`<au-kendo-grid-col Title="Name">${Id}</au-kendo-grid-col>`
+is converted to
+```
+{
+   Title: "Name",
+   Template: "${Id}"
+}
+```
+
+These javascript objects are correct column definitions, that we can pass onto the Kendo Grid via the [columns property](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L58)
+
+----
+
 Let's analyze the content of the **[grid.js](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js)** file to explain how to process (***compile***) the **[above html code](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/wiki/Using-Aurelia-internal-compiler-in-KendoUI-Grid-Custom-Element#kendo-grid-sample-view)**
 
 Here is how Rob Eisenberg explains the compilation process using the **[`@processContent` decorator](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L9-L12)**:
@@ -408,4 +435,3 @@ function parseCellTemplate(element, spec) {
 }
 
 ```
-
