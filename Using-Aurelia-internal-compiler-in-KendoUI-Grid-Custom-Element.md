@@ -70,6 +70,7 @@ and we want to define it in **Aurelia style** - like this
 Our design uses two Aurelia **[Custom Elements](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)** `<au-kendo-grid>` and `au-kendo-grid-col` which are necessary and sufficient to completely define this sample grid and at the same time present the solution in the standard Aurelia way, consistent with Aurelia programming methodology.
 
 -------------- comments on the above paragraph ------------------
+
 We actually use one Aurelia custom element: au-kendo-grid. The au-kendo-grid-col is not an Aurelia custom element. It is just an HTML tag, which is used to extract column definition data from. This happens in the [parseUserTemplate function](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L126-L150). After we have extracted these au-kendo-grid-col tags, and have converted them into javascript objects, the tags (or more specifically, the entire content of the au-kendo-grid custom element), is [emptied](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L147). We convert the <au-kendo-grid-col> tags into javascript objects, so we can pass these onto the Kendo grid as the `columns` property. Some examples:
 
 **Example 1**
