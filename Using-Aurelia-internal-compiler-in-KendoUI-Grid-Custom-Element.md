@@ -54,20 +54,22 @@ Our sample grid consists of five columns as shown below:
 
 and we want to define it in **Aurelia style** - like this
 
-##### Kendo Grid Sample `view`
+##### Kendo Grid "Basic use" `view`
 ```html
-<au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="true" sortable.bind="true">
-    <au-kendo-grid-col title="Contact Name" field="ContactName">
-        <div class='customer-photo' css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${$item.CustomerID}.jpg);"></div>
-        <div class='customer-name'>${ContactName}</div>
-    </au-kendo-grid-col>
-    <au-kendo-grid-col title="Contact Name" field="ContactName"></au-kendo-grid-col>
-    <au-kendo-grid-col title="Contact Title" field="ContactTitle"></au-kendo-grid-col>
-    <au-kendo-grid-col title="Company Name" field="CompanyName"></au-kendo-grid-col>
-    <au-kendo-grid-col field="Country"></au-kendo-grid-col>
-</au-kendo-grid>
+         <au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="pageable" sortable.bind="true">
+            <au-col title="Contact Name" field="ContactName">
+              <div class='customer-photo' css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
+              <div class='customer-name'>${ContactName}</div>
+            </au-col>
+            <au-col title="Contact Name" field="ContactName"></au-col>
+            <au-col title="Contact Title" field="ContactTitle"></au-col>
+            <au-col title="Company Name" field="CompanyName"></au-col>
+            <au-col field="Country"></au-col>
+        </au-kendo-grid>
 ```
-Our design uses two Aurelia **[Custom Elements](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)** `<au-kendo-grid>` and `au-kendo-grid-col` which are necessary and sufficient to completely define this sample grid and at the same time present the solution in the standard Aurelia way, consistent with Aurelia programming methodology.
+Our design uses Aurelia **[Custom Element](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components)** `<au-kendo-grid>` with "auxiliary" HTML tag `<au-co>l` which are necessary and sufficient to completely define this sample grid and at the same time present the solution in the standard Aurelia way, consistent with Aurelia programming methodology.
+
+***Note:*** _The `<au-col>` is not an Aurelia custom element. It is just an HTML tag, which is used to extract column definition data from the grid view_
 
 -------------- comments on the above paragraph ------------------
 
