@@ -102,7 +102,8 @@ These javascript objects are correct column definitions, that we can pass onto t
 
 Aurelia's `enhance` function, inside the [templating-engine](https://github.com/aurelia/templating/blob/master/src/templating-engine.js) of the `templating` repository, allows us to pass in an existing element. In our example these are the `<tr>` elements. Aurelia still `compiles` this, but this time the existing element is modified. Instead of giving us back a `ViewFactory`, it gives us back a `View` instance.
 
-On the `View` instance we can call the "lifecycle functions", such as bind, attached, unbind, detached. When we use custom elements inside Aurelia, I believe the Router takes care of calling these functions for us. But, because we "compile" elements after the Router has already done its thing, we have to manually handle the lifecycle of the `View`.
+On the `View` instance we can call the "lifecycle functions", such as bind, attached, unbind, detached. When we use custom elements inside Aurelia, I ~~believe~~ the Router takes care of calling these functions for us. But, because we "compile" elements after the Router has already done its thing, we have to manually handle the life-cycle of the `View`.
+**Nik: where do we do that??**
 
 We do this already in the current Grid implementation [here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/grid.js#L96-L97). We did this on a `View` returned from the `ViewFactory` returned from the `view-compiler`. Now we call these lifecycle functions on the `View` returned from the `enhance` function.
 
