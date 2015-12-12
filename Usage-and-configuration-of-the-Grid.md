@@ -99,7 +99,7 @@ Let's take a step back, and look at the usage of the Grid control one more time:
 
 We said that all the `au-col` custom elements are "children" of the `au-kendo-grid` custom element. What we want is to reach all view-models behind the `au-col` elements, from within the view-model of the `au-kendo-grid`. Aurelia's got us covered. We need to do something else first though.
 
-Since the `au-kendo-grid` custom element now has content, it has now become a view. For Aurelia to recognize this, in addition to the `grid.js` view-model, we need to create a `grid.html` file. In this file, we define the following:
+Since the `au-kendo-grid` custom element now has content, it has now become a view. For Aurelia to recognize this, in addition to the `grid.js` view-model, we need to create a `grid.html` file (see [Creating Components](http://aurelia.io/docs.html#/aurelia/framework/1.0.0-beta.1.0.3/doc/article/creating-components) article for more details). In this file, we define the following:
 
 ```
 <template>
