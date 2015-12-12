@@ -101,3 +101,18 @@ Since the `au-kendo-grid` custom element now has content, it has now become a vi
 
 Notice the use of the `<content>` tag. This tells Aurelia to put the content of the `<au-kendo-grid>` tag, at that place in the view. More information about the `<content>` tag, can be found [here](http://patrickwalters.net/wielding-the-power-of-aurelia-content-selectors/).
 
+Now we got this out of our way, we can get back to our "problem". From inside the `au-kendo-grid` view-model, we want to get the properties on the view-model's of all `<au-col>` custom elements. Luckily, Aurelia has made a nice decorator for this: `@children`. It is used as follows:
+
+```
+@customElement('au-kendo-grid')
+export class Grid {
+
+  @children('au-col') columns; 
+
+}
+```
+
+That's it! The `Grid` class now has a `columns` property, containing all the view-models of all the `au-col` custom elements, as an array. The `'au-col'` bit is a css selector, so it is pretty powerful. 
+
+### How are we communicating the column definitions to Kendo's Grid?
+
