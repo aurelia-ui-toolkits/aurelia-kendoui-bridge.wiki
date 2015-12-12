@@ -1,0 +1,103 @@
+### How is the au-grid used?
+
+Before we can explain how it works, we must first look at how it's used.
+
+The Kendo Grid can be used and configured via the following 'API':
+
+```
+<au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="pageable" sortable.bind="true">
+  <au-col title="Contact Name" field="ContactName">
+    <div class="customer-photo" css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
+    <div class="customer-name">${ContactName}</div>
+  </au-col>
+  <au-col title="Contact Name" field="ContactName"></au-col>
+  <au-col command.bind="['edit', 'destroy']" width="100px"></au-col>
+</au-kendo-grid>
+```
+
+**What are we looking at here?**
+
+We see two custom elements: `au-kendo-grid` and `au-col`. The `au-col` custom elements are inside of the `au-kendo-grid` custom element, making the `au-col` custom elements 'children' of the `au-kendo-grid` custom element.
+
+Both custom elements have some bindable properties available, such as `data-source`, `title` and `command`. The `au-col` is a bit special, as a template is defined within. Let's look at this more closely:
+
+```
+  <au-col title="Contact Name" field="ContactName">
+    <div class="customer-photo" css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
+    <div class="customer-name">${ContactName}</div>
+  </au-col>
+```
+
+This `au-col` has three properties: `title`, `field` and `template`, where the `title` and `field` are pretty obvious, but the `template` is somewhat hidden. The `template` property is extracted by the `au-col` custom element from its content. 
+
+### How does the au-col extract the template?
+Let's take a look at the code of the [au-col custom element](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/au-col.js). 
+
+We see the `@bindable` properties, so that we can configure these properties via attributes on the custom element. If we use `<au-col title="Contact Name" field="ContactName">`, then Aurelia sets the `title` property on the `au-col` view-model to "Contact Name" and the `field` property to "ContactName".
+
+Now, how does it extract the template? This magic happens inside of the `@processContent` decorator. 
+
+Aurelia's docs explain the @processContent decorator as follows: 
+> The @processContent tells the compiler that the element's content requires special processing.
+
+Basically, the `@processContent` decorator allows us to process the content of the custom element before anything else has happened to it. The implementation looks like this:
+
+```
+@processContent((compiler, resources, element, instruction) => {
+  let html = element.innerHTML;
+  if (html !== '') {
+    instruction.template = html;
+  }
+
+  return true;
+})
+```
+
+The `@processContent` decorator passes us a few arguments we can use inside of the callback function. The things we care about are `element` and `instruction`. The `element` is the HTML tag of our custom-element, so in this case, `<au-col>`. It's the same thing as when you `@inject(Element)`. The `instruction` is a [BehaviorInstruction](http://aurelia.io/docs.html#/aurelia/templating/1.0.0-beta.1.0.1/doc/api/class/BehaviorInstruction), but all you need to know is that this object is the only thing shared by the `@processContent` and the actual view-model (`AuCol`). So, this means that we can define properties on this object from inside the `@processContent` function, and pull this off once we get inside the view-model.
+
+In our implementation of the `@processContent` function, we take the `innerHTML` of the `<au-col>` element, and put this in the `template` property of the `instruction`. We could've chosen any property name, but we chose for `template`.
+
+Now, in order for us to pull this `template` property of the `instruction` inside the view-model, we need to inject the `TargetInstruction`, as shown below:
+
+```
+@inject(TargetInstruction)
+export class AuCol {
+  @bindable title;
+  @bindable field;
+  template;
+
+  constructor(targetInstruction) {
+    this.template = targetInstruction.elementInstruction.template;
+  }
+}
+```
+
+The `targetInstruction` has an `elementInstruction` which contains the `template` we set inside the `@processContent` function. So now we can use just HTML to define all the column properties we need to pass onto Kendo's grid control! Great!
+
+### How does the `au-kendo-grid` element get to the properties of the `au-col` elements?
+
+Let's take a step back, and look at the usage of the Grid control one more time:
+
+```
+<au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="pageable" sortable.bind="true">
+  <au-col title="Contact Name" field="ContactName">
+    <div class="customer-photo" css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
+    <div class="customer-name">${ContactName}</div>
+  </au-col>
+  <au-col title="Contact Name" field="ContactName"></au-col>
+  <au-col command.bind="['edit', 'destroy']" width="100px"></au-col>
+</au-kendo-grid>
+```
+
+We said that all the `au-col` custom elements are "children" of the `au-kendo-grid` custom element. What we want is to reach all view-models behind the `au-col` elements, from within the view-model the `au-kendo-grid`. Aurelia's got us covered. We need to do something else first though.
+
+Since the `au-kendo-grid` custom element now has content, it has now become a view. For Aurelia to recognize this, in addition to the `grid.js` view-model, we need to create a `grid.html` file. In this file, we define the following:
+
+```
+<template>
+  <content></content>
+</template>
+```
+
+Notice the use of the `<content>` tag. This tells Aurelia to put the content of the `<au-kendo-grid>` tag, at that place in the view. More information about the `<content>` tag, can be found [here](http://patrickwalters.net/wielding-the-power-of-aurelia-content-selectors/).
+
