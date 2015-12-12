@@ -30,7 +30,7 @@ Both custom elements have some `bindable` _(define the term `bindable` here_) pr
   </au-col>
 ```
 
-This `au-col` has three properties: **`title`**, **`field`** and **`template**`, where the **`title`** and **`field`** are ~~pretty obvious~~ easy to spot, but the **`template`** is somewhat hidden. The `template` property is extracted by the `\<au-col\>` custom element from its content. 
+This `au-col` has three properties: **`title`**, **`field`** and **`template`**, where the **`title`** and **`field`** are ~~pretty obvious~~ easy to spot, but the **`template`** is somewhat hidden. The `template` property is extracted by the `\<au-col\>` custom element from its content. 
 
 ### How does the au-col extract the template?
 Let's take a look at the code of the [au-col custom element](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/au-col.js). 
