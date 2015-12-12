@@ -65,7 +65,7 @@ The `@processContent` decorator passes us a few arguments we can use inside of t
 
 In our implementation of the `@processContent` function, we take the `innerHTML` of the `<au-col>` element, and put this in the `template` property of the **<a name=instruction>`instruction`</a>**. We could have chosen any property name, but we chose the name **`template`**.
 
-Now, in order for us to pull this `template` property of the [link `instruction`](#instruction) inside the view-model, we need to inject the `TargetInstruction`, as shown below:
+Now, in order for us to pull this `template` property of the [`instruction`](#instruction) inside the view-model, we need to inject the `TargetInstruction`, as shown below:
 
 ```
 @inject(TargetInstruction)
