@@ -116,3 +116,34 @@ That's it! The `Grid` class now has a `columns` property, containing all the vie
 
 ### How are we communicating the column definitions to Kendo's Grid?
 
+So, this happens when we initialize kendo's Grid control:
+```
+$("#grid").kendoGrid({
+});
+```
+
+We can pass in a `columns` property that looks like this:
+
+```
+[
+   {
+      title: "Contact Name",
+      field: "ContactName",
+      template: "<p>Contact's name is ${ContactName}</p>"
+   },
+   {
+      title: "E-mail address",
+      field: "E-mail"
+   }
+]
+```
+
+If you remember, these properties (title, field, template) are defined inside the view-model's of the `au-col` custom elements. Because we have the lovely `@children` decorator, all these view-models are available in the `columns` property of the `Grid`. So, we can just pass this on when we initialize the grid!
+
+```
+$("#grid").kendoGrid({
+  columns: this.columns
+});
+```
+
+And there we have it, Kendo's Grid now knows about the columns we want to see, configured purely via HTML.
