@@ -166,7 +166,7 @@ The `AuCol` class uses `@processContent` to "extract" the template which can be 
 
 The `au-kendo-grid` custom element, uses `@children` to get an array of all these `AuCol` instances, which contain the `title`, `field` en `template` properties.
 
-Then when Kendo's Grid is initialized, this array of `AuCol` instances is passed along. In essence, Kendo's Grid is now initialized as follows:
+When Kendo's Grid gets initialized, this array of `AuCol` instances is passed along. In essence, Kendo's Grid is now initialized as follows:
 
 ```
 $("#grid").kendoGrid({
@@ -182,3 +182,5 @@ $("#grid").kendoGrid({
      }]
 });
 ```
+
+Notice how we use Aurelia's binding syntax inside the template? How we compile this template is can be better explained in a different article.
