@@ -151,26 +151,10 @@ $("#grid").kendoGrid({
 And there we have it, Kendo's Grid now knows about the columns we want to see, configured purely via HTML.
 
 #### Nik's final comment
-In order to completely "close the loop", I would make the specific statement that equates the
+In order to completely "close the loop", I would like to connect the **start** and **end** (assuming that the reader understood all that is explained here), where 
 
-> all these view-models are available in the `columns` property of the `Grid`
-
-with the array:
-```
-  [
-     {
-      title: "Contact Name",
-      field: "ContactName",
-      template: "<p>Contact's name is ${ContactName}</p>"
-     },
-     {
-      title: "E-mail address",
-      field: "E-mail"
-     }
-  ]
-```
-
-meaning that Aurelia compiler reads this
+#### start
+Application developer using the Aurelia-KendoUI plugin writes the following code
 
 ```
 <au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="pageable" sortable.bind="true">
@@ -183,7 +167,8 @@ meaning that Aurelia compiler reads this
 </au-kendo-grid>
 ```
 
-before "anyone else sees it" and feeds Kendo Grid object with
+#### end
+Aurelia KendoUI wrapper "invokes" the well defined collection of KendoUI modules passing the following "native" Kendo code to execute (***this is just my take on what it really should be*** - please make it right)
 
 ```
 $("#grid").kendoGrid({
@@ -200,4 +185,6 @@ $("#grid").kendoGrid({
 });
 ```
 
-(I am not sure whether Aurelia feeds this exact data with `$("#grid").kendoGrid` detail or not - and would love to understand even that. Here I am hinting towards the idea of Aurelia acting as Kendo Cross Compiler)
+I am not sure whether Aurelia feeds this exact data with `$("#grid").kendoGrid` detail or not - and would love to understand even that. 
+
+Here I am hinting towards the idea of Aurelia acting as Kendo Cross Compiler which takes a **specific input** and runs Kendo modules fed with the transformed version of this **specific input**.
