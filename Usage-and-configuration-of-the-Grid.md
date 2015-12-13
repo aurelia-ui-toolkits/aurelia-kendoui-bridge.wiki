@@ -57,13 +57,7 @@ Basically, the `@processContent` decorator allows us to process the content of t
 })
 ```
 
-***
-
-**Nik's note**: is this a correct implementation of the custom element's content extraction? What is the purpose of returning `true` in **all** cases?
-
-***
-
-The `@processContent` decorator passes us a few arguments we can use inside of the callback function. The things we care about are `element` and `instruction`. The `element` is the HTML tag of our custom-element, so in this case, `<au-col>`. It's the same thing as when you `@inject(Element)`. The `instruction` is a [BehaviorInstruction](http://aurelia.io/docs.html#/aurelia/templating/1.0.0-beta.1.0.1/doc/api/class/BehaviorInstruction) ~~but~~ where all you need to know is that this object is ~~the only thing~~ shared by both the `@processContent` and the actual view-model (`<AuCol>`). So, this means that we can **define properties** on this object from ~~inside~~ within the `@processContent` function, and ~~pull this off~~ access it ~~once we get~~ from inside the view-model.
+The `@processContent` decorator passes us a few arguments we can use inside of the callback function. The things we care about are `element` and `instruction`. The `element` is the HTML tag of our custom-element, so in this case, `<au-col>`. It's the same thing as when you `@inject(Element)`. The `instruction` is a [BehaviorInstruction](http://aurelia.io/docs.html#/aurelia/templating/1.0.0-beta.1.0.1/doc/api/class/BehaviorInstruction)where all you need to know is that this object is shared by both the `@processContent` and the actual view-model (`<AuCol>`). So, this means that we can **define properties** on this object from within the `@processContent` function, and access it from inside the view-model.
 
 In our implementation of the `@processContent` function, we take the `innerHTML` of the `<au-col>` element, and put this in the `template` property of the **<a name=instruction>`instruction`</a>**. We could have chosen any property name, but we chose the name **`template`**.
 
@@ -83,6 +77,8 @@ export class AuCol {
 ```
 
 The `targetInstruction` has an `elementInstruction`atttribute which in turn contains the `template` we set inside the `@processContent` function. So now we can use just HTML to define all the column properties we need to pass onto Kendo's grid control! Great!
+
+Now before we go on, let's take a look at `return true;`. What does this do? It tells Aurelia that we have handled content processing, and that no further processing should be done. This effectively removes the content of the custom element, and this is exactly what we want, because we don't want to see the template on the screen. We just want to store the template as a property of the AuClass, so we can pass this onto Kendo's grid.
 
 ### How does the `au-kendo-grid` element get to the properties of the `au-col` elements?
 
