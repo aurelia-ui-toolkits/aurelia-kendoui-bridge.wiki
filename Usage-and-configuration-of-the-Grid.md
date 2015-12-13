@@ -2,7 +2,7 @@
 
 Before we can explain how it works, we must first look at how it is used.
 
-The Kendo Grid can be used and configured via the following ~~'API'~~ section of HTML code - (process known as declarative programming:
+The Kendo Grid can be used and configured via the following section of HTML code - (process known as declarative programming:
 
 ```
 <au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="pageable" sortable.bind="true">
@@ -21,7 +21,9 @@ The Kendo Grid can be used and configured via the following ~~'API'~~ section of
 
 We see two custom elements: `au-kendo-grid` and `au-col`. The `au-col` custom elements are inside of the `au-kendo-grid` custom element, making the `au-col` custom elements 'children' of the `au-kendo-grid` custom element.
 
-Both custom elements have some `bindable` _(define the term `bindable` here_) properties available, such as `data-source`, `title` and `command`. The `au-col` custom element is a bit special, as it has a template defined within. Let's look at this more closely:
+Both custom elements have some `bindable` properties available, such as `data-source`, `title` and `command`. A bindable property is a property inside a view-model marked with the `@bindable` decorator. The `title` property is defined as `@bindable title`. Because of the `@bindable` decorator, we can now set these properties from HTML: `<au-kendo-grid title="my value">`.
+
+The `au-col` custom element is a bit special, as it has a template defined within. Let's look at this more closely:
 
 ```
   <au-col title="Contact Name" field="ContactName">
@@ -30,7 +32,7 @@ Both custom elements have some `bindable` _(define the term `bindable` here_) pr
   </au-col>
 ```
 
-This `au-col` has three properties: **`title`**, **`field`** and **`template`**, where the **`title`** and **`field`** are ~~pretty obvious~~ easy to spot, but the **`template`** is somewhat hidden. The `template` property is extracted by the `<au-col>` custom element from its content. 
+This `au-col` has three properties: **`title`**, **`field`** and **`template`**, where the **`title`** and **`field`** are  easy to spot, but the **`template`** is somewhat hidden. The `template` property is extracted by the `<au-col>` custom element from its content. 
 
 ### How does the au-col extract the template?
 Let's take a look at the code of the [au-col custom element](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/src/grid/au-col.js). 
