@@ -166,8 +166,10 @@ Application developer using the Aurelia-KendoUI plugin writes the following code
   <au-col command.bind="['edit', 'destroy']" width="100px"></au-col>
 </au-kendo-grid>
 ```
+and
 
 #### end
+
 Aurelia KendoUI wrapper "invokes" the well defined collection of KendoUI modules passing the following "native" Kendo code to execute (***this is just my take on what it really should be*** - please make it right)
 
 ```
