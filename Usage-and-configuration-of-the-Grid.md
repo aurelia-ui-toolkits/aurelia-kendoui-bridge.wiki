@@ -148,27 +148,25 @@ $("#grid").kendoGrid({
 
 And there we have it, Kendo's Grid now knows about the columns we want to see, configured purely via HTML.
 
-#### Nik's final comment
-In order to completely "close the loop", I would like to connect the **start** and **end** (assuming that the reader understood all that is explained here), where 
+### High level overview
+Let's take a look (at a high level) at the process.
 
-#### start
-Application developer using the Aurelia-KendoUI plugin writes the following code
+The developer uses this piece of HTML code:
 
 ```
 <au-kendo-grid data-source.bind="datasource" auto-bind.bind="false" pageable.bind="pageable" sortable.bind="true">
   <au-col title="Contact Name" field="ContactName">
-    <div class="customer-photo" css="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
-    <div class="customer-name">${ContactName}</div>
+    <p>Contact's name is ${ContactName}</p>
   </au-col>
-  <au-col title="Contact Name" field="ContactName"></au-col>
-  <au-col command.bind="['edit', 'destroy']" width="100px"></au-col>
+  <au-col title="E-mail address" field="E-mail"></au-col>
 </au-kendo-grid>
 ```
-and
 
-#### end
+The `AuCol` class uses `@processContent` to "extract" the template which can be found in the content of the `<au-col>` custom element, and the `AuCol` class also stores the `title` and `field` properties.
 
-Aurelia KendoUI wrapper "invokes" the well defined collection of KendoUI modules passing the following "native" Kendo code to execute (***this is just my take on what it really should be*** - please make it right)
+The `au-kendo-grid` custom element, uses `@children` to get an array of all these `AuCol` instances, which contain the `title`, `field` en `template` properties.
+
+Then when Kendo's Grid is initialized, this array of `AuCol` instances is passed along. In essence, Kendo's Grid is now initialized as follows:
 
 ```
 $("#grid").kendoGrid({
@@ -184,7 +182,3 @@ $("#grid").kendoGrid({
      }]
 });
 ```
-
-I am not sure whether Aurelia feeds this exact data with `$("#grid").kendoGrid` detail or not - and would love to understand even that. 
-
-Here I am hinting towards the idea of Aurelia acting as Kendo Cross Compiler which takes a **specific input** and runs Kendo modules fed with the transformed version of this **specific input**.
