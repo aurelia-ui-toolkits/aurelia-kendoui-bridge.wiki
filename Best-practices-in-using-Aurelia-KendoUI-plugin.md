@@ -12,6 +12,8 @@ This page has only basic declaration:
 ...
 ```
 
+I would like to see the "logic" behind the mapping of the **[KendoUI native attributes definitions](http://demos.telerik.com/kendo-ui/area-charts/index)** and the definitions of the same data in the related Aurelia **[view-model](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/sample/src/area-chart/basic-use.js)**, including the specifications of strings / integers (I believe that one can only specify strings in the view)
+
 ### Note: 
 This article when finished should be merged (in a well defined way) with several existing ones:
 
