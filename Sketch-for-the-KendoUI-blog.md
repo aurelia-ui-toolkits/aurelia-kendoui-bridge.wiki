@@ -34,3 +34,9 @@ Informally speaking, this should be a lot better version of the About page
 # 5. Demo
 
 ##### Show several screenshots (with appropriate comments) - describe the most interesting aspects of the (plugin, catalog) union and the benefits of that approach for both application and bridge developers.
+
+- grid usage
+- aurelia templating syntax in Kendo controls
+- perhaps something about conventions? `k-` and `k-on-`
+- supports both Kendo PRO and Kendo CORE
+
