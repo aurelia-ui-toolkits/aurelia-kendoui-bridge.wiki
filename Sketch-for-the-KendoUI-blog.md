@@ -29,6 +29,9 @@
   * Originally Patrick Walters showed an example of a self-hosted plugin (using Browsersync routing) and we went a bit further with it. Note: this was (and still is) in the aurelia-validation repository
   * Explain the features of the bridge system
 * Explain some of the technical aspects in more detail (e.g. tricks used to generate the bindings that Jeroen created, issues with different approaches like bindables failing on derived controls)
+  * we got a lot of inspiration from the angular-kendo integration
+  * generate bindable properties
+  * template compiler
 * Example control implementation
 * Reference the Materialize bridge which has been rapidly prototyped due to bridge
 
