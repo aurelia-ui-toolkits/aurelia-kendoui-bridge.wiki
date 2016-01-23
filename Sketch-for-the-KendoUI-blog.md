@@ -46,7 +46,7 @@ Internally, we use this same catalog application as a mini "bridge development e
 
 To further increase the utility of this catalog application we also define several different installation alternatives, which mainly depend on application developer's preferences for acquiring KendoUI license from Telerik - including the installation of the open source **[Kendo-Core](http://www.telerik.com/kendo-ui/open-source-core)** subset of **[KendoUI PRO](http://www.telerik.com/purchase/kendo-ui)**
 
-Finally the **Aurelia KendoUI components catalog application]()** application offers complete set of **[Online Help documents](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help)**, including **[Application Developers tutorials](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/app_developers_tutorials/1._introduction)** and **[Bridge developers tutorials](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_tutorials/1._introduction)**
+Finally the **[Aurelia KendoUI components catalog application](http://aurelia-ui-toolkits.github.io/demo-kendo)** application offers complete set of **[Online Help documents](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help)**, including **[Application Developers tutorials](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/app_developers_tutorials/1._introduction)** and **[Bridge developers tutorials](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_tutorials/1._introduction)**
 * * *
 
 # 2. Problem definition
