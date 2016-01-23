@@ -10,8 +10,7 @@
 
 ***
 
-# 1. Introduction
-##### Describe the factual situation where 1 + 1 = 4 (best part of KendoUI - world's richest collection of UI controls, "married" with world's best front end framework results with exceptional collection of "components" (better form of KendoUI native controls).
+# 1. Introduction and basic features
 
 This article describes the motivation for and the work on the project we named a **bridge** (Image 1 below) to indicate its primary purpose: to create the interface (a alternative word for a bridge in this context) for Aurelia application developers to KendoUI toolkit. We started with the Aurelia standard **[plugin](https://github.com/aurelia/skeleton-plugin)** component as the skeleton for our bridge application, carefully reviewed all **[KendoUI controls](http://demos.telerik.com/kendo-ui/)** and decided to present KendoUI to Aurelia Developers in the form of the **[KendoUI Components catalog](http://aurelia-ui-toolkits.github.io/demo-kendo)**
 
@@ -29,7 +28,7 @@ Presenting the bridge (interface) in the form of a catalog (an Aurelia applicati
  Image 2
 </p>
 
-Each Aurelia KendoUI components is completely described by presenting its **view** and **view model** in the `Code Previev` panel:
+Each Aurelia KendoUI component (Grid on this case) is completely described by presenting its **view** and **view model** in the `Code Previev` panel:
 
 <p align=center>
   <img src="https://cloud.githubusercontent.com/assets/2712405/12531855/74c5aefe-c1d3-11e5-9f7c-cbabd2df6a87.png"></img>
