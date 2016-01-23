@@ -22,17 +22,60 @@
 ***
 
 
-## B - Define the content for each of the 5 sections defined above using the same technique I proposed in the Task above:
+## B - Define the content for each of the 5 sections defined above 
+
+#### _using the same technique I proposed in the Task above:_
 
 #### 1. Introduction and basic features
 
+**[Charles](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Charles)**
+...
+
+**[Jeroen](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Jeroen)**
+...
+
+**[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
+...
+
 #### 2. Problem definition
+**[Charles](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Charles)**
+...
+
+**[Jeroen](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Jeroen)**
+...
+
+**[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
+...
 
 #### 3. Problem solution
+**[Charles](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Charles)**
+...
+
+**[Jeroen](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Jeroen)**
+...
+
+**[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
+...
 
 #### 4. Solution details
+**[Charles](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Charles)**
+...
+
+**[Jeroen](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Jeroen)**
+...
+
+**[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
+...
 
 #### 5. Demo
+**[Charles](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Charles)**
+...
+
+**[Jeroen](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Jeroen)**
+...
+
+**[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
+...
 
 ***
 
