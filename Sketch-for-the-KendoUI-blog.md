@@ -19,7 +19,7 @@
 * Motivations behind writing the plugin
   * (Charles:) I wanted a grid for a project a rapidly prototyped in Aurelia
     * Wrote a native grid but decided it wouldn't have the enterprise level features you get out of the box with Kendo
-  * (Jeroen): I used Kendo controls in a rather large ERP application (built on top of Aurelia) and noticed the large amount of code it took to instantiate even a simple Kendo control. I first created a couple of wrappers for these controls myself but then noticed that Charles was doing this as well. We wanted to team up and create this plugin but never really took the initiative until Nikolaj brought us together.
+  * (Jeroen): I used Kendo controls in a rather large ERP application (built on top of Aurelia) and noticed the large amount of code it took to instantiate even a simple Kendo control. I first created a couple of wrappers for these controls myself but then noticed that Charles was doing this as well. Charles and I wanted to team up and create this plugin but never really took the initiative until Nikolaj brought us together.
 * Why not just use jQuery/Kendo
   * Kendo templating can't really talk to Aurelia without some tricks, plus the syntax isn't as clean
   * Aurelia's binding system is nice
