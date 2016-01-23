@@ -57,7 +57,12 @@ Finally the **[Aurelia KendoUI components catalog application](http://aurelia-ui
 
 # 3. Problem solution
 
-##### Present all elements of interest to Aurelia developers (probably by just picking all issues encountered in the Grid, including the most current ones) in an overview form - few paragraphs per such element.
+##### Use the content of the section above, describe that implementation overview of a selected KendoUI control (Grid).
+
+List of relevant articles
+
+- http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_tutorials/6._grid_component
+
 
 * * *
 
