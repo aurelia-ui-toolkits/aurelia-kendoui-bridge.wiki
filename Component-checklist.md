@@ -1,6 +1,0 @@
-- [ ] the `_initialize` function is called from bind (only when there are issues, `attached()` may be used)
-- [ ] bindable properties are sorted alphabetically
-- [ ] there is a `recreate` function
-- [ ] Available API methods are proxied in the wrapper (such as `enable`)
-- [ ] All samples found on Telerik's website are recreated using our wrapper ([example](http://demos.telerik.com/kendo-ui/grid/index))
-- [ ] changed events of bindable properties are handled, only if there is an API method available. For example, the `kEnable` property of the button has an API function (`enable()`), so the `kEnableChanged()` function should call the `enable()` API function
