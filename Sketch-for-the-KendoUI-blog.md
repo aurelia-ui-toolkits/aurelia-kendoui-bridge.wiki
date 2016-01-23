@@ -42,8 +42,11 @@ Each Aurelia KendoUI component (Grid on this case) is completely described by pr
  Image 4
 </p>
 
+Internally, we use this same catalog application as a mini "bridge development environment" described **[here](https://github.com/aurelia-ui-toolkits/skeleton-bridge/wiki/Informal-definition-of-the-bridge-structure-and-development-process)**. While this concept warrants its own article, we are not going to more details other than stating that it dramatically reduces the process of creating a new bridge (the **[Aurelia Materialize Bridge](https://github.com/aurelia-ui-toolkits/aurelia-materialize-bridge)** currently under development by a single person, has almost caught up with the Aurelia KendoUI bridge where three developers are working a lot for 3-4 months already).
 
-Near real-time sharing of the project's stat
+To further increase the utility of this catalog application we also define several different installation alternatives, which mainly depend on application developer's preferences for acquiring KendoUI license from Telerik - including the installation of the open source **[Kendo-Core](http://www.telerik.com/kendo-ui/open-source-core)** subset of **[KendoUI PRO](http://www.telerik.com/purchase/kendo-ui)**
+
+Finally the **Aurelia KendoUI components catalog application]()** application offers complete set of **[Online Help documents](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help)**, including **[Application Developers tutorials](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/app_developers_tutorials/1._introduction)** and **[Bridge developers tutorials](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_tutorials/1._introduction)**
 * * *
 
 # 2. Problem definition
