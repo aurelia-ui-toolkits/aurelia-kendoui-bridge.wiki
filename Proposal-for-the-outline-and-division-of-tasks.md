@@ -2,7 +2,7 @@
 
 ***
 
-## Overall blog article structure definition
+## A - Overall blog article structure definition
  As I proposed, the article is structured as a linear sequence (what else could it be :-)) of:
 
 #### 1. Introduction and basic features
@@ -15,5 +15,25 @@
 
 #### 5. Demo
 
-####* _Task: let's all agree on this overall structure, so we can move forward. If this is not possible create your own modification in some other file and make a link from here to there_.
+##### _Task: let's all agree on this overall structure, so we can move forward. If this is not possible create your own modification in some other file and make a link from here to there_.
 
+***
+
+***
+
+
+## B - Define the content for each of the 5 sections defined above using the same technique I proposed in the Task above:
+
+#### 1. Introduction and basic features
+
+#### 2. Problem definition
+
+#### 3. Problem solution
+
+#### 4. Solution details
+
+#### 5. Demo
+
+***
+
+***
