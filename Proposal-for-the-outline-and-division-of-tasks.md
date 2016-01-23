@@ -35,6 +35,8 @@
 ...
 
 **[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
+
+**[Rob](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Rob)**
 ...
 
 ***
@@ -47,6 +49,9 @@
 ...
 
 **[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
+...
+
+**[Rob](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Rob)**
 ...
 
 
@@ -62,6 +67,9 @@
 **[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
 ...
 
+**[Rob](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Rob)**
+...
+
 #### 4. Solution details
 **[Charles](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Charles)**
 ...
@@ -72,6 +80,8 @@
 **[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
 ...
 
+**[Rob](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Rob)**
+...
 
 ***
 
@@ -83,6 +93,9 @@
 ...
 
 **[Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)**
+...
+
+**[Rob](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Rob)**
 ...
 
 ***
