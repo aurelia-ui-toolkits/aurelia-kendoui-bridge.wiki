@@ -1,5 +1,5 @@
 # Title
-### Aurelia Bridge to KendoUI PRO User Interface Toolkit
+### Aurelia Bridge to KendoUI ~~PRO~~ User Interface Toolkit
 
 * * *
 
