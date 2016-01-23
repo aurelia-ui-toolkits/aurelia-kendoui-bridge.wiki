@@ -16,6 +16,7 @@
 * Introduction to Aurelia 
   * If you are here you probably already know what Aurelia is - if not, quick summary with links (Aurelia.io, videos, examples etc)
 * Introduction to what Kendo is
+  * there is a CORE and PRO version which our plugin both support
 * Motivations behind writing the plugin
   * (Charles:) I wanted a grid for a project a rapidly prototyped in Aurelia
     * Wrote a native grid but decided it wouldn't have the enterprise level features you get out of the box with Kendo
