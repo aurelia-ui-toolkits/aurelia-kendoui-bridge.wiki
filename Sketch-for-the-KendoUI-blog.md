@@ -10,6 +10,29 @@
 
 ***
 
+# Outline
+
+#### Section Outline (need to assign to people)
+* Introduction to Aurelia 
+  * If you are here you probably already know what Aurelia is - if not, quick summary with links (Aurelia.io, videos, examples etc)
+* Introduction to what Kendo is
+* Motivations behind writing the plugin
+  * (Charles:) I wanted a grid for a project a rapidly prototyped in Aurelia
+    * Wrote a native grid but decided it wouldn't have the enterprise level features you get out of the box with Kendo
+  * (Anyone else:) ?
+* Why not just use jQuery/Kendo
+  * Kendo templating can't really talk to Aurelia without some tricks, plus the syntax isn't as clean
+  * Aurelia's binding system is nice
+  * Keeping concerns in the right place (everyone says View is presentation layer but Kendo examples have column setup n the viewmodel etc)
+* Explain how the above birthed the idea for a "bridge" plugin that allows you to wrap jQuery (or any js) widgets in Aurelia bindings/syntax to make it easier to implement other frameworks
+* Explain some of the problems we wanted to solve with the dev environment/speed of development (the combined test/dev environment)
+  * Originally Patrick Walters showed an example of a self-hosted plugin (using Browsersync routing) and we went a bit further with it
+  * Explain the features of the bridge system
+* Explain some of the technical aspects in more detail (e.g. tricks used to generate the bindings that Jeroen created, issues with different approaches like bindables failing on derived controls)
+* Example control implementation
+* Reference the Materialize bridge which has been rapidly prototyped due to bridge
+
+
 # 1. Introduction and basic features
 
 This article describes the motivation for and the work on the project we named a **bridge** (Image 1 below) to indicate its primary purpose: to create the interface (a alternative word for a bridge in this context) for Aurelia application developers to KendoUI toolkit. We started with the Aurelia standard **[plugin](https://github.com/aurelia/skeleton-plugin)** component as the skeleton for our bridge application, carefully reviewed all **[KendoUI controls](http://demos.telerik.com/kendo-ui/)** and decided to present KendoUI to Aurelia Developers in the form of the **[KendoUI Components catalog](http://aurelia-ui-toolkits.github.io/demo-kendo)**.
