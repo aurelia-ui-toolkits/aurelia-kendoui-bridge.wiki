@@ -1,5 +1,4 @@
 I will be writing mostly about Materialize bridge and how the infrastructure helped me. Of course, please pick any content as you see appropriate since the article will be about the KendoUI bridge. :smile:
-In case of demos I could link to some plunkers I have prepared as we don't have the demo app running yet.
 
 # 1. Introduction
 
