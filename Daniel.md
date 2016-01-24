@@ -33,8 +33,8 @@ The catalog's project-status implemented in Material design:
 
 Waves effect sample page:
 
-![](http://imgur.com/nlzZB2w)
+![](http://i.imgur.com/nlzZB2w.png)
 
 Doc viewer:
 
-![](http://imgur.com/iM0veMZ)
+![](http://i.imgur.com/iM0veMZ.png)
