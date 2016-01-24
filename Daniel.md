@@ -6,7 +6,7 @@ In case of demos I could link to some plunkers I have prepared as we don't have 
 I actually like it as it is. One note, though..
 > (the Aurelia Materialize Bridge currently under development by a single person, has almost caught up with the Aurelia KendoUI bridge where three developers are working a lot for 3-4 months already)
 
-My first commit was on January 15 - we could emphasize the time "saved" using the skeleton bridge by mentioning that timeframe compared to the 3-4 months. So as of today:
+My first commit was on January 15 - we could emphasize the time saved using the skeleton bridge by mentioning that timeframe compared to the 3-4 months. So as of today:
 
 (the Aurelia Materialize Bridge currently under development by a single person for only 9 days, has almost caught up with the Aurelia KendoUI bridge where three developers are working a lot for 3-4 months already)
 
