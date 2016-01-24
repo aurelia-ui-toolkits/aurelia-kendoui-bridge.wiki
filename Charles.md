@@ -21,7 +21,7 @@ After using Angular for a while and experiencing [a whole rollercoaster of emoti
 
 However, things didn't quite pan out like that, and a few weeks later (all the way back in January 2015) I got wind of [Aurelia](http://aurelia.io) through the [official Durandal blog](http://blog.durandal.io).
 
-The problem with Aurelia, however, was that it was very new. Don't get me wrong, the framework was impressive and really easy to work with, but it was lacking any **out-of-the-box** UI components.
+The problem with Aurelia, however, was that it was very new. Don't get me wrong, the framework was impressive and really easy to work with, but it was lacking any *out-of-the-box* UI components.
 
 I was looking for a grid control - so I set about prototyping one (mostly for my own learning), and came up with [this](http://charlespockert.github.io/aurelia-bs-grid-demo/) prototype. Unfortunately I didn't have the time to add all the great enterprise features Kendo has, and since I already had a Kendo licence it was a no-brainer; I had to get Kendo talking to Aurelia.
 
