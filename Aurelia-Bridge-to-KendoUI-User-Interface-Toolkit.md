@@ -1,7 +1,5 @@
 #### (Draft for the Durandal blog article)
 
-### Aurelia Bridge to KendoUI User Interface Toolkit
-
 * * *
 
 # Authors
