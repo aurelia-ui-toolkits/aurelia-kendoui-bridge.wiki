@@ -19,7 +19,14 @@ I have seen Materialize before and then found a predecessor of aurelia-materiali
 
 # 3. Problem solution
 
+I could start right off the bat with a skeleton bridge that combines the Aurelia bridge itself with a catalog app showing components of that bridge. The first task was clear: write components which serve to implement the catalog app using the wrapped framework - Materialize in this case.
+
+The infrastructure provided is a great tool to implement one component at a time and at the same time confirm it's working properly.
+
 # 4. Solution details
 
 # 5. Demo
 
+The catalog's project-status implemented in Material design:
+
+![The catalog's project-status implemented in Material design](https://files.gitter.im/aurelia-ui-toolkits/aurelia-materialize-bridge/QcaS/blob)
