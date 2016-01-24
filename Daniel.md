@@ -30,3 +30,11 @@ The infrastructure provided is a great tool to implement one component at a time
 The catalog's project-status implemented in Material design:
 
 ![The catalog's project-status implemented in Material design](https://files.gitter.im/aurelia-ui-toolkits/aurelia-materialize-bridge/QcaS/blob)
+
+Waves effect sample page:
+
+![](http://imgur.com/nlzZB2w)
+
+Doc viewer:
+
+![](http://imgur.com/iM0veMZ)
