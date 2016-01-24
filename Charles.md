@@ -16,19 +16,6 @@ A paid package that unlocks the full suite of controls.
 
 We support both of these models, so you can start using some industry leading widgets in your applications right now
 
-# A little background
-After using Angular for a while and experiencing [a whole rollercoaster of emotions](http://fullstack.info/beginning-angularjs/), I was delighted when Google announced Angular 2.0, and even happier when I knew that Rob Eisenberg of Caliburn Micro fame (amongst other things) was working on the development team. In my mind only good things could happen...
-
-However, things didn't quite pan out like that, and a few weeks later (all the way back in January 2015) I got wind of [Aurelia](http://aurelia.io) through the [official Durandal blog](http://blog.durandal.io).
-
-The problem with Aurelia, however, was that it was very new. Don't get me wrong, the framework was impressive and really easy to work with, but it was lacking any *out-of-the-box* UI components.
-
-I was looking for a grid control - so I set about prototyping one (mostly for my own learning), and came up with [this](http://charlespockert.github.io/aurelia-bs-grid-demo/). Unfortunately I didn't have the time to add all the great enterprise features Kendo has, and since I already had a Kendo licence it was a no-brainer; I had to get Kendo talking to Aurelia.
-
-I started experimenting with how to integrate Kendo into Aurelia and it caught the eye of some fellow devs in the gitter channel.
-
-Nikolaj Ivancic brought his own and everyone else's ambitions together and the Aurelia Bridge project was born.
-
 # Motivations behind the project
 
 There's no reason why you couldn't pick up Kendo now and start using it in your project. In fact, Kendo even supports MVVM scenarios using *observables* that are built into the Kendo framework. However, these mechanisms do not integrate with Aurelia without the help of the bridge plugin. You would need to use jQuery selectors to find your target element and initialise your widgets in JavaScript.
@@ -61,3 +48,19 @@ $(element).kendoGrid({
 ```
 
 The latter is more declarative and easier to visualise/understand. It also sits in the correct place in the MV* model.
+
+
+
+# Background bits (use at your own peril!)
+After using Angular for a while and experiencing [a whole rollercoaster of emotions](http://fullstack.info/beginning-angularjs/), I was delighted when Google announced Angular 2.0, and even happier when I knew that Rob Eisenberg of Caliburn Micro fame (amongst other things) was working on the development team. In my mind only good things could happen...
+
+However, things didn't quite pan out like that, and a few weeks later (all the way back in January 2015) I got wind of [Aurelia](http://aurelia.io) through the [official Durandal blog](http://blog.durandal.io).
+
+The problem with Aurelia, however, was that it was very new. Don't get me wrong, the framework was impressive and really easy to work with, but it was lacking any *out-of-the-box* UI components.
+
+I was looking for a grid control - so I set about prototyping one (mostly for my own learning), and came up with [this](http://charlespockert.github.io/aurelia-bs-grid-demo/). Unfortunately I didn't have the time to add all the great enterprise features Kendo has, and since I already had a Kendo licence it was a no-brainer; I had to get Kendo talking to Aurelia.
+
+I started experimenting with how to integrate Kendo into Aurelia and it caught the eye of some fellow devs in the gitter channel.
+
+Nikolaj Ivancic brought his own and everyone else's ambitions together and the Aurelia Bridge project was born.
+
