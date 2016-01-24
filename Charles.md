@@ -60,4 +60,4 @@ $(element).kendoGrid({
 </k-grid>
 ```
 
-The latter is more declarative and easier to visualise/understand
+The latter is more declarative and easier to visualise/understand. It also sits in the correct place in the MV* model.
