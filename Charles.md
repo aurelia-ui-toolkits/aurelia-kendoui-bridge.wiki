@@ -31,11 +31,13 @@ Nikolaj Ivancic brought his own and everyone else's ambitions together and the A
 
 # Motivations behind the project
 
-There's no reason why you couldn't pick up Kendo now and start using it in your project. In fact, Kendo even supports MVVM scenarios using *observables* that are built into the Kendo framework. However, these mechanisms do not integrate with Aurelia without the help of the bridge plugin. 
+There's no reason why you couldn't pick up Kendo now and start using it in your project. In fact, Kendo even supports MVVM scenarios using *observables* that are built into the Kendo framework. However, these mechanisms do not integrate with Aurelia without the help of the bridge plugin. You would need to use jQuery selectors to find your target element and initialise your widgets in JavaScript.
 
-This also leads onto the second issue: MVVM (or any MV*) has been born from the need to separate concerns and allow more testable/maintainable code which follows the single responsibility principle (SRP). 
+MVVM (or any MV*) was born from the need to separate concerns and embrace the single responsibility principle (SRP). This allows testable and more easily maintained code.
 
 Aurelia stays true to SRP by allowing a developer to create templates in the HTML **view** and write business logic in the JavaScript **viewmodel** - Aurelia's binding system acts as the *glue* between the two. We wanted to ensure that presentation stuff could be kept in the view and had minimal/no impact on the viewmodel.
+
+This is why we allow you to initialise any Kendo control using a custom element/attribute and allow Kendo to make use of the Aurelia templating system.
 
 Take the following example:
 
