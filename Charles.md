@@ -28,3 +28,34 @@ I was looking for a grid control - so I set about prototyping one (mostly for my
 I started experimenting with how to integrate Kendo into Aurelia and it caught the eye of some fellow devs in the gitter channel.
 
 Nikolaj Ivancic brought his own and everyone else's ambitions together and the Aurelia Bridge project was born.
+
+# Motivations behind the project
+
+There's no reason why you couldn't pick up Kendo now and start using it in your project. In fact, Kendo even supports MVVM scenarios using *observables* that are built into the Kendo framework. However, these mechanisms do not integrate with Aurelia without the help of the bridge plugin. 
+
+This also leads onto the second issue: MVVM (or any MV*) has been born from the need to separate concerns and allow more testable/maintainable code which follows the single responsibility principle (SRP). 
+
+Aurelia stays true to SRP by allowing a developer to create templates in the HTML **view** and write business logic in the JavaScript **viewmodel** - Aurelia's binding system acts as the *glue* between the two. We wanted to ensure that presentation stuff could be kept in the view and had minimal/no impact on the viewmodel.
+
+Take the following example:
+
+#### Kendo grid layout in the viewmodel
+```
+$(element).kendoGrid({
+ columns: [
+   { field: "CustomerId", template: "Customer: ${ CustomerId }" },
+   { field: "CustomerName", template: "${ CustomerName }" }
+ ];
+});
+```
+
+#### Initialising in the view
+
+```
+<k-grid>
+  <au-col field="CustomerId">Customer: ${ CustomerId }</k-col>
+  <au-col field="CustomerName">${ CustomerName }</k-col>
+</k-grid>
+```
+
+The latter is more declarative and easier to visualise/understand
