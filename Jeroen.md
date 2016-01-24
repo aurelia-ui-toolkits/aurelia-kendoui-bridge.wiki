@@ -49,4 +49,51 @@ One of the nicest features of this plugin has got to be the ability to use Aurel
 
 After we got that tip from Telerik, we began to search for a way to compile DOM elements (which the angular hook provides us) with Aurelia. We found Aurelia's enhance capability to be a great fit.
 
-When we had gathered all the information about the `angular` hook and Aurelia's enhance capability, it was not difficult to write a [template-compiler](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/blob/2f75abbc876a8e7e5282bfd54a4198bbbc9ba23e/src/common/template-compiler.js). The template-compiler's responsibility is to compile DOM elements whenever a Kendo control asks for it. As every Kendo control calls this hook, Aurelia templates can be used wherever you can supply a template. 
+When we had gathered all the information about the `angular` hook and Aurelia's enhance capability, it was not difficult to write a [template-compiler](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/blob/2f75abbc876a8e7e5282bfd54a4198bbbc9ba23e/src/common/template-compiler.js). The template-compiler's responsibility is to compile DOM elements whenever a Kendo control asks for it. As every Kendo control calls this hook, Aurelia templates can now be used wherever you can supply a template. 
+
+
+
+## Control implementation
+We have extracted most of the common logic into a different class (the `WidgetBase`). This, combined with the `@generateBindables` decorator and the `TemplateCompiler`, allows us to keep the code of the individual wrapper to a minimum. For example, below is the actual implementation of the Button wrapper.
+
+	import {customAttribute, bindable, inject} from 'aurelia-framework';
+	import {WidgetBase} from '../common/widget-base';
+	import {generateBindables} from '../common/decorators';
+	import 'kendo-ui/js/kendo.button.min';
+	
+	@customAttribute('k-button')
+	@generateBindables('kendoButton')
+	@inject(Element, WidgetBase)
+	export class Button {
+	
+	  @bindable options = {};
+	
+	  constructor(element, widgetBase) {
+	    this.element = element;
+	    this.widgetBase = widgetBase
+	                        .control('kendoButton')
+	                        .linkViewModel(this)
+	                        .setDefaultBindableValues();
+	  }
+	
+	  bind(ctx) {
+	    this.$parent = ctx;
+	
+	    this.recreate();
+	  }
+	
+	  recreate() {
+	    this.kWidget = this.widgetBase.createWidget({
+	      element: this.element,
+	      parentCtx: this.$parent
+	    });
+	  }
+	
+	  detached() {
+	    this.widgetBase.destroy(this.kWidget);
+	  }
+	}
+
+And it is used like this:
+
+	<button k-button="k-icon: ungroup;" k-on-click.delegate="doSomething()">Kendo UI Button</button>
