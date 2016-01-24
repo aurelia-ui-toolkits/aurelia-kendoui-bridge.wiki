@@ -7,7 +7,7 @@ This article is a complete rewrite of [Sketch for the KendoUI blog](https://gith
 - [Daniel](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Daniel)
 - [Jeroen](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Jeroen)
 
-while keeping the same overall structure of [Sketch for the KendoUI blog](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Sketch-for-the-KendoUI-blog):
+while keeping the same overall structure of [Sketch for the KendoUI blog](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Sketch-for-the-KendoUI-blog) - that follows below.
 
 ##### 1. Introduction and basic features
 This [original](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Sketch-for-the-KendoUI-blog#1-introduction-and-basic-features) goes to far in the Demo section. I want to retain only the explanation
@@ -27,4 +27,6 @@ Using the problem definition (section 2 above) we outline the solution here ...
 This should be the text of a "narrated guide for Aurelia KendoUI bridge catalog.
 
 ***
+***
+
 
