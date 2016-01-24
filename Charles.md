@@ -9,7 +9,7 @@ If you've never used Kendo before then [please check it out](http://www.telerik.
 Kendo offers two licensing models:
 
 #### Kendo Core
-A cut down version of the Kendo suite.
+A **free (Apache v2 licenced)** cut down version of the Kendo suite.
 
 #### Kendo Pro
 A paid package that unlocks the full suite of controls.
