@@ -2,10 +2,10 @@
 
 * * *
 
-# Authors
-#### Nikolaj Ivancic
-#### Charles Pockert
-#### Jeroen Vinke
+#### Authors
+##### Nikolaj Ivancic
+##### Charles Pockert
+##### Jeroen Vinke
 
 ***
 ### 1. Introduction
@@ -65,10 +65,39 @@ _b) see whether Charles / Jeroen have something better to put in this section_
 
 _I like these below a lot now, once we removed the dry approach to writing this article_
 
-  * (Charles:) I wanted a grid for a project a rapidly prototyped in Aurelia
-    * Wrote a native grid but decided it wouldn't have the enterprise level features you get out of the box with Kendo
+  * (Charles:) I wanted a grid for a project rapidly prototyped in Aurelia. There's no reason why I couldn't pick up Kendo now and start using it in myproject. In fact, Kendo even supports MVVM scenarios using observables that are built into the Kendo framework. However, these mechanisms do not integrate with Aurelia without the help of some plugin interface. You would need to use jQuery selectors to find your target element and initialize your widgets in JavaScript.    
   * (Jeroen): I used Kendo controls in a rather large ERP application (built on top of Aurelia) and noticed the large amount of code it took to instantiate even a simple Kendo control. I first created a couple of wrappers for these controls myself but then noticed that Charles was doing this as well. Charles and I wanted to team up and create this plugin but never really took the initiative until Nikolaj brought us together.
   * (Nik) some 8 years ago, I wrote a complex Silverlight application using KendoUI as the user interface toolkit. Naturally once I discovered Aurelia and decided that this where I stay for a long time, my first move was to find out the means of getting hold of KendoUI in this new context.
 
+***
 
+### 5. Motivations behind this project
+
+All three developers (Charler, Jeroen and Nik) discovered Aurelia the same way: after getting disappointed with the slow pace of evolution of Angular we all got excited hearing the news that Rob Eisenberg of Caliburn Micro fame (which we all knew) is joining Angular team. Then, after a pretty long wait for Angular 2.0, we got hold of two pieces of news: Angular 2.0 is not going to be what we hoped for and more importantly, Rob left the Angular team and announced Aurelia - which we recognized in a few days as the framework we all waited for.
+
+The problem with Aurelia, however, was that it was very new. Don't get us wrong, the framework was impressive and really easy to work with, but it was lacking any out-of-the-box UI components. Rather than waiting to see someone else provide such UI components and having sufficiently good experience with KendoUI we decided to take a plunge and try create a bridge that would make KendoUI controls shine as Aurelia Components. 
+
+Take the following example that briefly explains our intentions
+
+**In KendoUI native programming model, Kendo grid layout is defined in the view model (JavaScript):**
+
+```
+$(element).kendoGrid({
+ columns: [
+   { field: "CustomerId", template: "Customer: ${ CustomerId }" },
+   { field: "CustomerName", template: "${ CustomerName }" }
+ ];
+});
+```
+
+**We want to express the same information as Aurelia:**
+
+```
+<k-grid>
+  <k-col field="CustomerId">Customer: ${ CustomerId }</k-col>
+  <kcol field="CustomerName">${ CustomerName }</k-col>
+</k-grid>
+```
+
+This latter approach is more declarative and easier to visualize / understand. It also sits in the correct place in the MV* model -- and all these improvements are the consequences of using Aurelia's powerful **[binding](https://github.com/aurelia/binding)** and **[templating](https://github.com/aurelia/templating)** features.
 
