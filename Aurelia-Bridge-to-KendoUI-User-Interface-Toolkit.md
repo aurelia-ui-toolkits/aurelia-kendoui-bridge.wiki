@@ -195,9 +195,10 @@ Then we came up with the idea to create two different `gulp build` commands: one
 
 ### 7. Moving ahead
 
-This current Alpha (0.1.0) release is provided as a "pre-anouncement" of the Beta version that will follow, expecting that:
+This current Alpha (0.1.0) release is provided as a "pre-anouncement" of the Beta version that will follow next, where we already offer several interesting features:
 
-- Aurelia Application developers will get a solid understanding what we did and how to use this bridge. This is one of the reasons we packaged this bridge as an amalgamation of two standard Aurelia repositories: **[Skeleton Navigation](https://github.com/aurelia/skeleton-navigation)** and **[Skeleton Plugin](https://github.com/aurelia/skeleton-plugin)**. For the same reason, we are providing the Bridge **[hosted in GitHub](http://aurelia-ui-toolkits.github.io/demo-kendo/)** in the form of Aurelia KendoUI components catalog. Each of the Aurelia components in that catalog (note that Aurelia component means the native KendoUI control wrapped in this **[bridge's plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/tree/master/src)**) illustrates several different examples showing how to use that component by showing the actual view, view model and eventual "local" css file. Here are the code snippets for Grid components:
+##### Feature 1
+In order to help Aurelia Application developers get a solid understanding what we did and how to use this **Bridge**, we packaged it as a relatively sophisticated Aurelia **application**, described as an  amalgamation of two standard Aurelia repositories: **[Skeleton Navigation](https://github.com/aurelia/skeleton-navigation)** and **[Skeleton Plugin](https://github.com/aurelia/skeleton-plugin)**. For user's convenience, we are providing the Bridge **[hosted in GitHub](http://aurelia-ui-toolkits.github.io/demo-kendo/)** in the form of Aurelia KendoUI components catalog. Each of the Aurelia components in that catalog (note that Aurelia component means the native KendoUI control wrapped in this **[bridge's plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/tree/master/src)**) illustrates several different examples showing how to use that component by showing the actual view, view model and eventual "local" css file. Here are the code snippets for Grid components:
 
 **view**
 
@@ -265,3 +266,5 @@ export class BasicUse {
 }
 ```
 
+##### Feature 2
+Besides the hope that many Aurelia application developers will use this Bridge, we also hope to get more Aurelia enthusiast to help finish this drive (**[here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/blob/master/CONTRIBUTING.md)** is the description of the process to do that). We already know that this description of how to contribute is necessary - but not nearly sufficient as we realized in the phase of creating the current **Aurelia Tools** team. The Bridge / Aurelia KendoUI components catalog **[help](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help)** addresses this additional need, with **[Bridge developers tutorials](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_tutorials/1._introduction)** and **[Bridge developers notes](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_notes/1._introduction)** sections. All these documents are "live" in the sense that they will me always current with respect to the Bridge status (see the **[current status](http://aurelia-ui-toolkits.github.io/demo-kendo/#/project-status)**
