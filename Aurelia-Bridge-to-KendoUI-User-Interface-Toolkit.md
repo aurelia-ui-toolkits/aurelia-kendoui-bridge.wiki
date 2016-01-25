@@ -192,3 +192,9 @@ Whenever someone pushed a change to the `dist` folder, the other developers were
 After a while we started to look for alternatives. We first tried to add the `dist` folder to the `.gitignore` file, but this didn't work out as we still needed to have the `dist` folder in the Git repository. Then we decided to not push any changes to the `dist` folder by excluding these files from any commit. This was not ideal because we sometimes wanted to push these changes in order to test the plugin in a seperate application.
 
 Then we came up with the idea to create two different `gulp build` commands: one for development and one for releasing. One command builds to the `dist` directory and the other builds to a `dev` directory which we added to the `.gitignore` file. Problem solved!
+
+### 7. Moving ahead
+
+This current Alpha (0.1.0) release is provided as a "pre-anouncement" of the Beta version that will follow, expecting that:
+
+- Aurelia Application developers will get a solid understanding what we did and how to use this bridge. This is one of the reasons we packaged this bridge as an amalgamation of two standard Aurelia repositories: **[Skeleton Navigation](https://github.com/aurelia/skeleton-navigation)** and [Skeleton Plugin](https://github.com/aurelia/skeleton-plugin)**. For the same reason, we are providing the Bridge **[hosted in GitHub](http://aurelia-ui-toolkits.github.io/demo-kendo/)**
