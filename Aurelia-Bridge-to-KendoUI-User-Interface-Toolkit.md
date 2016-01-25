@@ -42,6 +42,33 @@ We started with the Aurelia standard **[plugin component](https://github.com/aur
 
 - **Offer a rich set of services that are used to simplify development of new bridges. See more at [Informal definition of the bridge structure and development process](https://github.com/aurelia-ui-toolkits/skeleton-bridge/wiki/Informal-definition-of-the-bridge-structure-and-development-process) and other articles referenced from there**
 
+***
+
+### 2. Why Aurelia
+
+_a) use the data from the **[About page](http://aurelia-ui-toolkits.github.io/demo-kendo/#/about)**_
+
+_b) see whether Rob has something newer to put in this section_
+
+
+***
+
+### 3. Why KendoUI
+
+_a) use the data from the **[About page](http://aurelia-ui-toolkits.github.io/demo-kendo/#/about)**_
+
+_b) see whether Charles / Jeroen have something better to put in this section_
+
+***
+
+### 4. How did this project start
+
+_I like these below a lot now, once we removed the dry approach to writing this article_
+
+  * (Charles:) I wanted a grid for a project a rapidly prototyped in Aurelia
+    * Wrote a native grid but decided it wouldn't have the enterprise level features you get out of the box with Kendo
+  * (Jeroen): I used Kendo controls in a rather large ERP application (built on top of Aurelia) and noticed the large amount of code it took to instantiate even a simple Kendo control. I first created a couple of wrappers for these controls myself but then noticed that Charles was doing this as well. Charles and I wanted to team up and create this plugin but never really took the initiative until Nikolaj brought us together.
+  * (Nik) some 8 years ago, I wrote a complex Silverlight application using KendoUI as the user interface toolkit. Naturally once I discovered Aurelia and decided that this where I stay for a long time, my first move was to find out the means of getting hold of KendoUI in this new context.
 
 
 
