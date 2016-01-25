@@ -71,6 +71,8 @@ Kendo UI Professional is one of the commercial versions of Kendo UI. It is a com
 
 Kendo UI Core is the free and open-source Kendo UI distribution, released under Apache v2.0 License. It provides access to a limited number of widgets and framework features, and to 1,000+ tests running across browsers for each commit to the Kendo UI Core GitHub repository. Kendo UI Core is suitable for open-source or commercial projects that do not require complex UI, such as Grid, Chart, etc., nor dedicated technical support. Kendo UI Core does not offer dedicated technical support.
 
+___Rob anything else here?___
+
 ***
 
 ### 4. How did this project start
