@@ -193,6 +193,9 @@ After a while we started to look for alternatives. We first tried to add the `di
 
 Then we came up with the idea to create two different `gulp build` commands: one for development and one for releasing. One command builds to the `dist` directory and the other builds to a `dev` directory which we added to the `.gitignore` file. Problem solved!
 
+
+***
+
 ### 7. Moving ahead
 
 This current Alpha (0.1.0) release is provided as a "pre-anouncement" of the Beta version that will follow next, where we already offer several interesting features:
@@ -267,4 +270,10 @@ export class BasicUse {
 ```
 
 ##### Feature 2
-Besides the hope that many Aurelia application developers will use this Bridge, we also hope to get more Aurelia enthusiast to help finish this drive (**[here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/blob/master/CONTRIBUTING.md)** is the description of the process to do that). We already know that this description of how to contribute is necessary - but not nearly sufficient as we realized in the phase of creating the current **Aurelia Tools** team. The Bridge / Aurelia KendoUI components catalog **[help](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help)** addresses this additional need, with **[Bridge developers tutorials](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_tutorials/1._introduction)** and **[Bridge developers notes](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_notes/1._introduction)** sections. All these documents are "live" in the sense that they will me always current with respect to the Bridge status (see the **[current status](http://aurelia-ui-toolkits.github.io/demo-kendo/#/project-status)**
+Besides the hope that many Aurelia application developers will use this Bridge, we also hope to get more Aurelia enthusiast to help finish this drive (**[here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/blob/master/CONTRIBUTING.md)** is the description of the process to do that). We already know that this description of how to contribute is necessary - but not nearly sufficient as we realized in the phase of creating the current **Aurelia Tools** team. The Bridge / Aurelia KendoUI components catalog **[help](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help)** addresses this additional need, with **[Bridge developers tutorials](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_tutorials/1._introduction)** and **[Bridge developers notes](http://aurelia-ui-toolkits.github.io/demo-kendo/#/help/docs/bridge_developers_notes/1._introduction)** sections. All these documents are "live" in the sense that they will me always current with respect to the Bridge status (see the **[current status](http://aurelia-ui-toolkits.github.io/demo-kendo/#/project-status)**).
+
+##### Feature 3
+
+We took the same approach to creating this Bridge that are often encountered in building complex applications meant to run  on a less capable OS - once the app is built, we look for everything that can be extracted to become the part of the OS. The most notorious example of such behavior is the very first instance of Word for Windows that was built on Microsoft's DOS.
+
+As a result, we created a new project, **[skeleton bridge](https://github.com/aurelia-ui-toolkits/skeleton-bridge)**, which at the moment dramatically simplifies the creation of a new bridge (our experience transitioning from KendoUI bridge to **[Materialize bridge](https://github.com/aurelia-ui-toolkits/aurelia-materialize-bridge)** resulted in 5x "compression of time" as our team member @thanood experienced 
