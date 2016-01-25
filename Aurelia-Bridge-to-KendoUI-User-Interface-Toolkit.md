@@ -274,6 +274,9 @@ Besides the hope that many Aurelia application developers will use this Bridge, 
 
 ##### Feature 3
 
-We took the same approach to creating this Bridge that are often encountered in building complex applications meant to run  on a less capable OS - once the app is built, we look for everything that can be extracted to become the part of the OS. The most notorious example of such behavior is the very first instance of Word for Windows that was built on Microsoft's DOS.
+We took the same approach to creating this Bridge that is often encountered in building complex applications meant to run  on a less capable OS - once the app is built, we look for everything that can be extracted to become the part of the OS. The most notorious example of such behavior is the very first instance of Word for Windows that was built on Microsoft's DOS.
 
-As a result, we created a new project, **[skeleton bridge](https://github.com/aurelia-ui-toolkits/skeleton-bridge)**, which at the moment dramatically simplifies the creation of a new bridge (our experience transitioning from KendoUI bridge to **[Materialize bridge](https://github.com/aurelia-ui-toolkits/aurelia-materialize-bridge)** resulted in 5x "compression of time" as our team member @thanood experienced 
+As a result, we created a new project, **[skeleton bridge](https://github.com/aurelia-ui-toolkits/skeleton-bridge)**, which contains all "platform independent" infrastructure from an actual bridge. We have already proved the value of this tool (our experience transitioning from KendoUI bridge to **[Materialize bridge](https://github.com/aurelia-ui-toolkits/aurelia-materialize-bridge)** resulted in 5x "compression of time" as our team member @thanood happily reported)
+
+The skeleton bridge is at very early stage of its evolution (check **[this article](https://github.com/aurelia-ui-toolkits/skeleton-bridge/issues/1)** for more details) -- and its core is the **[plugin builder](https://github.com/aurelia-ui-toolkits/plugin-builder)** component, already used extensively in the KendoUI bridge **[here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/blob/master/src/config-builder.js)** and **[here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/blob/master/src/index.js)**.
+
