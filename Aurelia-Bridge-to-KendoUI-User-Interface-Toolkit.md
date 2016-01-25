@@ -107,7 +107,7 @@ This latter approach is more declarative and easier to visualize / understand. I
 
 
 ***
-### 6. Some interesting problem we encountered
+### 6. Some interesting problems we encountered
 
 - ___Writing a lot of very repetitive code was depressing (result: automatic generation of bindings)___
 - ___Using inheritance was not good: we learned that only when discovered that bindables are failing on derived controls___
@@ -116,3 +116,8 @@ This latter approach is more declarative and easier to visualize / understand. I
 - ___creating the [Bridge catalog application](http://aurelia-ui-toolkits.github.io/demo-kendo/#/samples/grid/basic-use) manually (from the bridge's embedded application) to be hosted in GitHub with proper use of [Aurelia bundler](https://github.com/aurelia/bundler) was a major pain, where Jeroen was the brave victim (result - bridge infrastructure now supports this deployment automatically.___
 - ...
 - ___add everything of interest that i forgot___
+
+***
+### 7. Some interesting problem we solved
+
+___Charles, Jeroen - please attack this section with vigor.___
