@@ -14,7 +14,7 @@ Text rendered in ___italics font___ is not a part of this document - all such fo
 ***
 ### 1. Introduction
 
-This article describes the **motivation** for, the **work** on and the **structure** of the project we named a **bridge** (Image 1 below) to indicate its primary purpose: _to create the interface (a alternative word for a bridge in this context) for Aurelia application developers to KendoUI toolkit_. 
+This article describes the **motivation** for, the **work** on and the **structure** of the project we named a **bridge** (Image 1 below) to indicate its primary purpose: _to create the interface (an alternative word for a bridge in this context) for Aurelia application developers to KendoUI toolkit_. 
 
 <p align=center>
   <img src="https://cloud.githubusercontent.com/assets/2712405/12531588/83f0066a-c1cc-11e5-9725-5fd8014c29fb.png"></img>
