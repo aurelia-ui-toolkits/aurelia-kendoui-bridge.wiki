@@ -197,4 +197,71 @@ Then we came up with the idea to create two different `gulp build` commands: one
 
 This current Alpha (0.1.0) release is provided as a "pre-anouncement" of the Beta version that will follow, expecting that:
 
-- Aurelia Application developers will get a solid understanding what we did and how to use this bridge. This is one of the reasons we packaged this bridge as an amalgamation of two standard Aurelia repositories: **[Skeleton Navigation](https://github.com/aurelia/skeleton-navigation)** and [Skeleton Plugin](https://github.com/aurelia/skeleton-plugin)**. For the same reason, we are providing the Bridge **[hosted in GitHub](http://aurelia-ui-toolkits.github.io/demo-kendo/)**
+- Aurelia Application developers will get a solid understanding what we did and how to use this bridge. This is one of the reasons we packaged this bridge as an amalgamation of two standard Aurelia repositories: **[Skeleton Navigation](https://github.com/aurelia/skeleton-navigation)** and **[Skeleton Plugin](https://github.com/aurelia/skeleton-plugin)**. For the same reason, we are providing the Bridge **[hosted in GitHub](http://aurelia-ui-toolkits.github.io/demo-kendo/)** in the form of Aurelia KendoUI components catalog. Each of the Aurelia components in that catalog (note that Aurelia component means the native KendoUI control wrapped in this **[bridge's plugin](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/tree/master/src)**) illustrates several different examples showing how to use that component by showing the actual view, view model and eventual "local" css file. Here are the code snippets for Grid components:
+
+**view**
+
+```html
+<template>
+    <require from="./basic-use.css"></require>
+
+    <k-grid k-data-source.bind="datasource" k-pageable.bind="pageable" k-sortable.bind="true">
+      <au-col title="Contact Name" field="ContactName">
+        <div class='customer-photo' style="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
+        <div class='customer-name'>${ContactName}</div>
+      </au-col>
+      <au-col title="Contact Name" field="ContactName"></au-col>
+      <au-col title="Contact Title" field="ContactTitle"></au-col>
+      <au-col title="Company Name" field="CompanyName"></au-col>
+      <au-col field="Country"></au-col>
+    </k-grid>
+</template>
+```
+
+**view model**
+
+```javascript
+export class BasicUse {
+
+  pageable = {
+    refresh: true,
+    pageSizes: true,
+    buttonCount: 10
+  };
+
+  constructor() {
+    this.datasource = {
+      type: 'odata',
+      transport: {
+        read: '//demos.telerik.com/kendo-ui/service/Northwind.svc/Customers'
+      },
+      pageSize: 5
+    };
+  }
+}
+```
+
+**style.css**
+
+```css
+.customer-photo {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-size: 32px 35px;
+    background-position: center center;
+    vertical-align: middle;
+    line-height: 32px;
+    box-shadow: inset 0 0 1px #999, inset 0 0 10px rgba(0,0,0,.2);
+    margin-left: 5px;
+}
+
+.customer-name {
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 32px;
+    padding-left: 3px;
+}
+```
+
