@@ -99,7 +99,7 @@ $(element).kendoGrid({
 ```
 <k-grid>
   <k-col field="CustomerId">Customer: ${ CustomerId }</k-col>
-  <kcol field="CustomerName">${ CustomerName }</k-col>
+  <k-col field="CustomerName">${ CustomerName }</k-col>
 </k-grid>
 ```
 
