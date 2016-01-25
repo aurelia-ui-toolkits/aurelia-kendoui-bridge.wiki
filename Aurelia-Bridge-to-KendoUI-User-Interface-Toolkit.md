@@ -1,6 +1,10 @@
-#### (Draft for the Durandal blog article)
+#### Metadata
+
+Text rendered in ___italics font___ is not a part of this document - all such formatted sentences are editor's comments
 
 * * *
+
+#### (Draft for the Durandal blog article)
 
 #### Authors
 ##### Nikolaj Ivancic
@@ -46,24 +50,24 @@ We started with the Aurelia standard **[plugin component](https://github.com/aur
 
 ### 2. Why Aurelia
 
-_a) use the data from the **[About page](http://aurelia-ui-toolkits.github.io/demo-kendo/#/about)**_
+___a) use the data from the **[About page](http://aurelia-ui-toolkits.github.io/demo-kendo/#/about)**___
 
-_b) see whether Rob has something newer to put in this section_
+___b) see whether Rob has something newer to put in this section___
 
 
 ***
 
 ### 3. Why KendoUI
 
-_a) use the data from the **[About page](http://aurelia-ui-toolkits.github.io/demo-kendo/#/about)**_
+___a) use the data from the **[About page](http://aurelia-ui-toolkits.github.io/demo-kendo/#/about)**___
 
-_b) see whether Charles / Jeroen have something better to put in this section_
+___b) see whether Charles / Jeroen have something better to put in this section___
 
 ***
 
 ### 4. How did this project start
 
-_I like these below a lot now, once we removed the dry approach to writing this article_
+___I like these below a lot now, once we removed the dry approach to writing this article___
 
   * (Charles:) I wanted a grid for a project rapidly prototyped in Aurelia. There's no reason why I couldn't pick up Kendo now and start using it in myproject. In fact, Kendo even supports MVVM scenarios using observables that are built into the Kendo framework. However, these mechanisms do not integrate with Aurelia without the help of some plugin interface. You would need to use jQuery selectors to find your target element and initialize your widgets in JavaScript.    
   * (Jeroen): I used Kendo controls in a rather large ERP application (built on top of Aurelia) and noticed the large amount of code it took to instantiate even a simple Kendo control. I first created a couple of wrappers for these controls myself but then noticed that Charles was doing this as well. Charles and I wanted to team up and create this plugin but never really took the initiative until Nikolaj brought us together.
