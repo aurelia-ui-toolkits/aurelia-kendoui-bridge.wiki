@@ -1,10 +1,4 @@
-#### Metadata
-
-Text rendered in ___italics font___ is not a part of this document - all such formatted sentences are editor's comments
-
-* * *
-
-#### (Draft for the Durandal blog article)
+#### Draft of the Durandal blog article
 
 #### Authors
 ##### Nikolaj Ivancic
@@ -58,8 +52,6 @@ Not only is Aurelia written in modern and future JavaScript, but it also takes a
 
 Aurelia is open source, but unlike much open source in the JavaScript space, Aurelia is an official product with commercial backing. If your business is going to spend significant money building software, you want to do it on a platform that's committed to you as a customer. You want to be able to form a relationship with your technology provider to ensure that you and your developers have a solid platform upon which to build your business now and in the years to come.
 
-___Rob anything else here?___
-
 
 ***
 
@@ -71,7 +63,6 @@ Kendo UI Professional is one of the commercial versions of Kendo UI. It is a com
 
 Kendo UI Core is the free and open-source Kendo UI distribution, released under Apache v2.0 License. It provides access to a limited number of widgets and framework features, and to 1,000+ tests running across browsers for each commit to the Kendo UI Core GitHub repository. Kendo UI Core is suitable for open-source or commercial projects that do not require complex UI, such as Grid, Chart, etc., nor dedicated technical support. Kendo UI Core does not offer dedicated technical support.
 
-___Rob anything else here?___
 
 ***
 
@@ -209,15 +200,15 @@ In order to help Aurelia Application developers get a solid understanding what w
 <template>
     <require from="./basic-use.css"></require>
 
-    <k-grid k-data-source.bind="datasource" k-pageable.bind="pageable" k-sortable.bind="true">
-      <au-col title="Contact Name" field="ContactName">
+   <k-grid k-data-source.bind="datasource" k-pageable.bind="pageable" k-sortable.bind="true">
+      <k-col title="Contact Name" field="ContactName">
         <div class='customer-photo' style="background-image: url(http://demos.telerik.com/kendo-ui/content/web/Customers/${CustomerID}.jpg);"></div>
         <div class='customer-name'>${ContactName}</div>
-      </au-col>
-      <au-col title="Contact Name" field="ContactName"></au-col>
-      <au-col title="Contact Title" field="ContactTitle"></au-col>
-      <au-col title="Company Name" field="CompanyName"></au-col>
-      <au-col field="Country"></au-col>
+      </k-col>
+      <k-col title="Contact Name" field="ContactName"></k-col>
+      <k-col title="Contact Title" field="ContactTitle"></k-col>
+      <k-col title="Company Name" field="CompanyName"></k-col>
+      <k-col field="Country"></k-col>
     </k-grid>
 </template>
 ```
