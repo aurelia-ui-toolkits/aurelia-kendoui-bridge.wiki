@@ -105,3 +105,20 @@ Now, verify the content of this set of changes by inspecting the content of the 
 ***
 
 Click on `Commit to master` button and once the commit is confirmed, click on the `Sync` button to push all these changes to GitHub `origin` repository.
+
+### Step 3
+
+**create release tag in Github**
+This step is described with all details **[here](https://help.github.com/articles/creating-releases/)**. The few relevant screenshots follow below:
+
+![image](https://cloud.githubusercontent.com/assets/2712405/13293234/e24e16f0-daec-11e5-87a9-b786c61725b2.png)
+
+Click on the `releases` link (9 releases as shown above) results with
+
+![image](https://cloud.githubusercontent.com/assets/2712405/13293284/0ddaf2ca-daed-11e5-947f-3dc0362e9c04.png)
+
+Now, click on `Draft a new release` button - and get the screenshot below, where we set the tag name `0.3.0` and the release title (again `0.3.0`)
+
+![image](https://cloud.githubusercontent.com/assets/2712405/13293486/dc39c916-daed-11e5-81ef-c7f47a90559d.png)
+
+
