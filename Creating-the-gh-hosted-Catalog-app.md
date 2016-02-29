@@ -1,5 +1,5 @@
-### Executive summary
-(copied from [aurelia-kendoui-plugin demo site](https://github.com/aurelia-ui-toolkits/demo-kendo/blob/master/README.md#aurelia-kendoui-plugin-demo-site)
+## Executive summary
+(copied from [aurelia-kendoui-plugin demo site](https://github.com/aurelia-ui-toolkits/demo-kendo/blob/master/README.md#aurelia-kendoui-plugin-demo-site))
 
 #### How to run
 1. `npm install`
@@ -26,3 +26,6 @@
 
 ***
 
+## Detailed instructions
+
+### Introduction
