@@ -44,7 +44,7 @@ As indicated [above](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-brid
 
 ***
 
-### [Step 2](https://github.com/aurelia-ui-toolkits/demo-kendo#how-to-deploy-from-samples)
+### [Step 2](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Creating-the-gh-hosted-Catalog-app#how-to-deploy-from-sample-folder-of-the-bridge)
 
 (The single instruction at [pre-deploy checklist](https://github.com/aurelia-ui-toolkits/demo-kendo#pre-deploy-checklist)
 is folded into this section)
