@@ -48,3 +48,17 @@ As indicated [above](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-brid
 
 (The single instruction at [pre-deploy checklist](https://github.com/aurelia-ui-toolkits/demo-kendo#pre-deploy-checklist)
 is folded into this section)
+
+**A** The task at hand is to update the Catalog app from the source code of the released bridge - best described by the image below
+
+<p align=center>
+  <img src="https://cloud.githubusercontent.com/assets/2712405/13409813/9913b4da-df02-11e5-8350-6c08b9433db5.png"></img>
+ <br><br>
+</p>
+
+When all three folders in the Catalog app are replaced, make sure to set the release number [here](https://github.com/aurelia-ui-toolkits/demo-kendo/blob/master/src/about/about.html#L8) and run 'gulp watch' again, to ensure that everything is ready for actual deployment to GitHub `gh-pages`
+
+#### Very important note
+Ensure that your editor uses the same lint (same level of being strict) as the [deploy step](https://github.com/aurelia-ui-toolkits/demo-kendo/blob/master/build/tasks/deploy.js) does. I fell a victim of one redundant `;` character in my code, that my editor (and `gulp watch` by the way) did not catch, resulting with the `gulp deploy` step failing after most of the code was already "pushed" to the master repository. Recovering from that is not for people with faint heart :-)
+
+**B** 
