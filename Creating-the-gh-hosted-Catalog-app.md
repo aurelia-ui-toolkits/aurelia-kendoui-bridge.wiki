@@ -16,7 +16,7 @@
 #### pre-deploy checklist
 1. update the [about page](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-plugin/blob/master/sample/src/about/about.html#L93-L203) with the current status of control development
 
-#### How to deploy from samples
+#### How to deploy from [sample folder](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/tree/master/sample) of the [bridge](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge)
 1. remove the `src`, `styles` and `images` folder from the `demo-kendo` repository
 2. copy from the aurelia-kendoui-plugin/sample folder, the `src`, `styles`, and `images` folder over to `demo-kendo`
 3. update the plugin: `jspm install aurelia-kendoui-bridge`
