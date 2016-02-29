@@ -212,4 +212,23 @@ as you can verify **[here](https://github.com/aurelia-ui-toolkits/aurelia-kendou
 
 #### Important note
 
-This text is taken from the **[release process changelog](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/releases/tag/0.3.0) document and pasted in the "Describe the release text box" shown on Image 7 above 
+This text is taken from the **[release process changelog](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/releases/tag/0.3.0)** document and pasted in the "Describe the release text box" shown on Image 7 above 
+
+***
+
+### Step 4 release to npm
+
+```
+λ npm login
+Username: aurelia-kendoui-bridge
+Password:
+Email: (this IS public) ixxx@bbbbbbb
+```
+
+Note that both password and email are considered a part of npm credentials, so we do not show that data here
+
+```
+C:\work\aurelia-ui-toolkits\KendoUI\aurelia-kendoui-bridge (master)
+λ npm publish
++ aurelia-kendoui-bridge@0.3.0
+```
