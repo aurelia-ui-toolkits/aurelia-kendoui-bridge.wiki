@@ -105,5 +105,7 @@ C:\work\aurelia-ui-toolkits\KendoUI\demo-kendo (master)
 
 **Part B** - run `gulp deploy` command
 
+___This section will be added after the next deployment of the KendoUI Catalog app___
+
 
 
