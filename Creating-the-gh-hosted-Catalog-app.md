@@ -29,3 +29,5 @@
 ## Detailed instructions
 
 ### Introduction
+
+As indicated [above](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Creating-the-gh-hosted-Catalog-app#how-to-deploy-from-sample-folder-of-the-bridge) 
