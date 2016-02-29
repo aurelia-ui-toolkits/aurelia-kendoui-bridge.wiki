@@ -18,6 +18,7 @@ Aurelia-Toolkits release process is slightly different from the process used by 
 it means that before releasing any new version, we need to merge the related branch into master. In the above example, we would have to merge branch **0.6.0** into the `master` before starting to create the release. See **[this](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Merging-development-branch-to-master)** document for more details on merging
 
 * * *
+### The following text describes the creation of 0.3.0 release.
 
 ### Step 1
 
@@ -121,4 +122,62 @@ Now, click on `Draft a new release` button - and get the screenshot below, where
 
 ![image](https://cloud.githubusercontent.com/assets/2712405/13293486/dc39c916-daed-11e5-81ef-c7f47a90559d.png)
 
+**Below is the text entered as the release description**
 
+<a name="0.3.0"></a>
+# [0.3.0](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/compare/0.2.3...v0.3.0) (2016-02-24)
+
+## Breaking changes
+1.  multiple templates
+
+  In order to support multiple templates (`template`, `headerTemplate` and others) that some controls have, we had to change the way templates are defined. For example:  
+
+  ```
+    <k-grid k-data-source.bind="datasource" k-pageable.bind="pageable" k-sortable.bind="true">
+      <k-col title="Contact Name" field="ContactName">
+        <div class='customer-name'>${ContactName}</div>
+      </k-col>
+    </k-grid>
+```
+  becomes
+  ```
+    <k-grid k-data-source.bind="datasource" k-pageable.bind="pageable" k-sortable.bind="true">
+      <k-col k-title="Contact Name" k-field="ContactName">
+        <k-template>
+           <div class='customer-name'>${ContactName}</div>
+        </k-template>
+      </k-col>
+    </k-grid>
+```
+  **Note:** the template is wrapped in a `<k-template></k-template>` tag. The `<k-template></k-template>` has a `for` property that allows you to specificy `headerTemplate`, `footerTemplate`, `template` (this is default) or other templates the control supports
+
+2. property's of `<k-col>` custom elements now have the `k-` prefix, so `field` is now `k-field`
+
+### Bug Fixes
+
+* **events:** only delay specific events ([c19801c](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/c19801c))
+* **value-binding:** fix sender.value is undefined error ([33c214a](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/33c214a))
+* **wrapper:** map control has no value ([33e4e66](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/33e4e66))
+
+### Features
+
+* **all:** added multi-template support using k-template element ([2dbe981](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/2dbe981))
+* **combobox:** combobox wrapper ([9ab478f](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/9ab478f))
+* **editor wrapper:** add basic use case ([bb30950](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/bb30950))
+* **grid:** added multi-template support for grid ([bd6ba43](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/bd6ba43))
+* **listview:** added listview wrapper ([0ffc197](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/0ffc197))
+* **listview:** listview wrapper ([000e0ea](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/000e0ea))
+* **numeric-textbox:** two-way value binding ([6b1fbba](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/6b1fbba))
+* **scheduler:** replace k-event-template with generic k-template element ([b601108](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/b601108))
+* **scheduler:** replace k-event-template with generic k-template element ([9c02497](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/9c02497))
+* **templating:** added more helpful errors for invalid template prop names ([ec598e8](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/ec598e8))
+* **templating:** template properties now auto-register in generateBindables ([5074424](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/5074424))
+* **templating:** templateProperty now automatically creates a bindable ([3c6b8b6](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/3c6b8b6))
+* **treelist:** added support for multi-templates ([da201d3](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/da201d3))
+* **value-converters:** wrap kendo functions in value converters ([fa1985b](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/commit/fa1985b))
+
+as you can verify **[here](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/releases/tag/0.3.0)**. 
+
+#### Important note
+
+This text is taken from the **[release process changelog](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/releases/tag/0.3.0) document and pasted in the  
