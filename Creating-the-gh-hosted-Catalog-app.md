@@ -30,4 +30,6 @@
 
 ### Introduction
 
-As indicated [above](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Creating-the-gh-hosted-Catalog-app#how-to-deploy-from-sample-folder-of-the-bridge) the [Aurelia KendoUI Catalog](http://aurelia-ui-toolkits.github.io/demo-kendo) application is created from the [sample folder](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/tree/master/sample) of the [aurelia-kendoui-bridge](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge) repository instantiated as a standalone Aurelia application hosted on GitHub via gh-pages.
+As indicated [above](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/wiki/Creating-the-gh-hosted-Catalog-app#how-to-deploy-from-sample-folder-of-the-bridge) the [Aurelia KendoUI Catalog](http://aurelia-ui-toolkits.github.io/demo-kendo) application is created from the [sample folder](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge/tree/master/sample) of the [aurelia-kendoui-bridge](https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bridge) repository instantiated as a standalone Aurelia application hosted on GitHub via gh-pages. In order to preserve the complete infrastructure needed to run such **standalone** application, it is maintained in it's own repository named [demo-kendo](https://github.com/aurelia-ui-toolkits/demo-kendo).
+
+### [Step 1]()
