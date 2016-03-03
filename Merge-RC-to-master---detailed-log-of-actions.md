@@ -87,7 +87,9 @@ to verify that the conflict was successfully resolved (it was :-)
 
 At this point we need to commit the corrected `config-builder.js` file - and since we are in the midst of a merge workflow , we cannot simply say `commit config-builder.js` -m "resolved conflict". 
 
-Git recommends to run `commit -a` command instead - which got me stopped dead as the commit invoked the dreaded VI editor and I am not sure how to handle this situation
+Git recommends to run `commit -a` command instead - which got me stopped dead as the commit invoked the **dreaded VI editor** and I am not sure how to handle this situation.
+
+___Note: I believe that the VI editor was invoked because it is defined as the default editor somewhere in my local Git configuration. This needs to be changed___
 
 ![image](https://cloud.githubusercontent.com/assets/2712405/13334021/bda11f96-dbd7-11e5-8509-d0843a10ae57.png)
 
