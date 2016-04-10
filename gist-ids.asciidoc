@@ -7,3 +7,5 @@ api --  80e5b934a8c696934301ae86e7cc2070
 basic use --  fa0f189d809a9577661e861b27c5a15e
 
 customizing templates -- b926d8d58a7f38e6c00dae1a4ca626d7
+
+events -- d8965c0f8e7f2ac747fca9c7dc7189f6
