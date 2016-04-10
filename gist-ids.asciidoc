@@ -25,3 +25,7 @@ highlighting -- 3802d4c3bccb13a7d9f8dda5060192e3
 basic use -- 4f2598a11aff6149f3df6a0b5b03920f
 
 binding to grouped data -- 247d14476242e4e71c04784db4670cae
+
+binding to local data -- 17d2fc456b35a54c0ca5287465e1bf53
+
+
