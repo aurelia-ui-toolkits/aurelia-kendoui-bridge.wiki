@@ -35,5 +35,8 @@ error bars -- bb21690a1596d4d78111727329f7b737
 multi - axis -- ccdad50933467a7a79c9198fa93bba82
 mutating the [[Prototype]] of an object will cause your code to run very slowly; instead create the object with the correct initial [[Prototype]] value using Object.create
 
+smooth area: 413a37b1c8925f15ad99bb01cdeba976
+
+
 
 
