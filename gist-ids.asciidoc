@@ -37,6 +37,8 @@ mutating the [[Prototype]] of an object will cause your code to run very slowly;
 
 smooth area: 413a37b1c8925f15ad99bb01cdeba976
 
+stacked area: 16fbee66c21f9bc94f8b3be7342fddca
+
 
 
 
