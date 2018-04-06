@@ -4,6 +4,8 @@ instead of `minor`, `major|minor|patch|prerelease` are also valid options
 2. push the changes to master
 3. create release tag in Github (add most important changes, such as breaking changes/added features/fixed bugs to the description from the changelog)
 4. run `npm publish` (note: NPM credentials are required)
+5. continue with https://github.com/aurelia-ui-toolkits/demo-kendo#how-to-deploy-from-samples
+6. continue with https://github.com/aurelia-ui-toolkits/aurelia-kendoui-bundles#instructions
 
 * * *
 
